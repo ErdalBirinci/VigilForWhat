@@ -1,0 +1,517 @@
+{
+  "shell": {
+    "eyebrow": "Legal & compliance",
+    "allPages": "All legal pages",
+    "effective": "Effective date: {date}",
+    "version": "Version {version}",
+    "home": "Home",
+    "optOut": "Opt-out & abuse",
+    "billing": "Credits & billing",
+    "switchLabel": "Language",
+    "switchTo": "Türkçe",
+    "toc": "On this page",
+    "backToTop": "Back to top",
+    "footerNote": "Generated from the single legal source. Version {version}.",
+    "currentPage": "Current page",
+    "skipToContent": "Skip to main content"
+  },
+  "index": {
+    "title": "Legal and compliance",
+    "lead": "How VigilForWhat processes data, which providers support the service, what the credit packs cost, and how the passive audit rules protect domain owners.",
+    "open": "Open page"
+  },
+  "links": {
+    "odr": {
+      "label": "EU Online Dispute Resolution platform",
+      "url": "https://ec.europa.eu/consumers/odr"
+    }
+  },
+  "tables": {
+    "field": "Item",
+    "value": "Details",
+    "operator": {
+      "name": "Operator",
+      "legalForm": "Legal form",
+      "address": "Address",
+      "email": "Legal email",
+      "privacyEmail": "Privacy email",
+      "securityEmail": "Security email",
+      "abuseEmail": "Abuse email",
+      "representative": "Representative",
+      "jurisdiction": "Jurisdiction",
+      "website": "Website"
+    },
+    "processor": {
+      "id": "Processor",
+      "role": "Role",
+      "location": "Location",
+      "safeguard": "Safeguard",
+      "data": "Data categories"
+    },
+    "retention": {
+      "id": "Record",
+      "period": "Retention period",
+      "basis": "Basis"
+    },
+    "cookies": {
+      "id": "Cookie",
+      "purpose": "Purpose",
+      "duration": "Duration",
+      "type": "Type",
+      "party": "Party"
+    },
+    "packs": {
+      "id": "Pack",
+      "credits": "Credits",
+      "price": "Price"
+    },
+    "accessibility": {
+      "target": "Target standard",
+      "status": "Status"
+    }
+  },
+  "processors": {
+    "stripe": {
+      "role": "Payments, Checkout, invoices and tax handling",
+      "location": "EU/EEA and the United States",
+      "safeguard": "EU Standard Contractual Clauses and/or the EU-U.S. Data Privacy Framework where applicable",
+      "data": "Purchase records, invoice details, payment status and billing email"
+    },
+    "resend": {
+      "role": "Transactional email delivery",
+      "location": "United States",
+      "safeguard": "EU Standard Contractual Clauses and/or the EU-U.S. Data Privacy Framework where applicable",
+      "data": "Recipient email address and message content (report links and credit confirmations)"
+    },
+    "cloudflare": {
+      "role": "CAPTCHA security check for the free mini scan",
+      "location": "EU/EEA and the United States",
+      "safeguard": "EU Standard Contractual Clauses and/or the EU-U.S. Data Privacy Framework where applicable",
+      "data": "Browser signals and IP address used for the security check"
+    },
+    "hosting": {
+      "role": "Application hosting, storage and backups",
+      "location": "European Union",
+      "safeguard": "Processing inside the EU/EEA",
+      "data": "Audit records, evidence artefacts and technical logs"
+    }
+  },
+  "retention": {
+    "period": {
+      "months": "{count} months",
+      "years": "{count} years",
+      "days": "{count} days"
+    },
+    "audit_records": {
+      "name": "Audit records, findings, report artifacts and evidence IDs",
+      "basis": "Contract performance and proof of the passive audit"
+    },
+    "billing_records": {
+      "name": "Credit purchases, invoices, credit ledger and tax records",
+      "basis": "Statutory bookkeeping and tax retention"
+    },
+    "email_delivery": {
+      "name": "Email delivery records (no message bodies in logs)",
+      "basis": "Delivery troubleshooting and abuse prevention"
+    },
+    "suppression_list": {
+      "name": "Opt-out suppression list for domain owners",
+      "basis": "Respecting the domain owner's objection; recalculated on each update"
+    },
+    "abuse_reports": {
+      "name": "Abuse reports and related correspondence",
+      "basis": "Handling abuse reports and defending legal claims"
+    },
+    "technical_logs": {
+      "name": "Technical security logs",
+      "basis": "Service security, rate limiting and troubleshooting"
+    }
+  },
+  "cookies": {
+    "types": {
+      "strictly_necessary": "Strictly necessary",
+      "analytics": "Analytics",
+      "marketing": "Marketing"
+    },
+    "parties": {
+      "first_party": "First party",
+      "third_party": "Third party"
+    },
+    "vfw_lang": {
+      "purpose": "Stores your interface language (English or Turkish) so pages stay in the language you chose"
+    }
+  },
+  "packs": {
+    "single": "Single credit",
+    "pack5": "5-credit pack",
+    "pack10": "10-credit pack"
+  },
+  "accessibilityStatus": {
+    "fully_compliant": "Fully compliant",
+    "partially_compliant": "Partially compliant",
+    "not_compliant": "Not compliant"
+  },
+  "pricing": {
+    "note": "All prices are shown in {currency}. Applicable VAT and taxes are calculated and shown at Checkout where configured. One credit unlocks the full PDF report and exports of one completed mini scan."
+  },
+  "pages": {
+    "privacy": {
+      "title": "Privacy notice",
+      "summary": "What personal data we process for passive audits, mini scans, credits and email, why we process it, who helps us and how long we keep it.",
+      "intro": "This notice explains how {operatorName} processes personal data when you use VigilForWhat, including passive audits, the free mini scan, credit purchases and email notifications.",
+      "sections": {
+        "controller": {
+          "heading": "Controller",
+          "body": [
+            "The controller is {operatorName}, {address}. You can reach us at {operatorEmail}.",
+            "For privacy requests, contact {privacyEmail}. For security reports, contact {securityEmail}. For abuse reports and opt-out requests, contact {abuseEmail}."
+          ]
+        },
+        "data": {
+          "heading": "What we process",
+          "body": [
+            "We process domain names and public DNS and HTTPS metadata needed for the passive audit. For mini scans we also store the requester's confirmation of ownership, the challenge result, the score and up to three findings while the report is locked.",
+            "When you buy credits we store your email address, purchase status, credit ledger entries and Stripe identifiers. We never receive or store full card data. We do not create user accounts or run advertising trackers."
+          ]
+        },
+        "purposes": {
+          "heading": "Purposes and legal bases",
+          "body": [
+            "We process data to perform the requested audit or mini scan, deliver reports and confirmations, manage credits and invoices, prevent abuse and meet legal obligations.",
+            "Legal bases are contract performance, legitimate interests in securing the service and preventing abuse, and legal obligations for billing records. Where a feature needs consent, it asks separately."
+          ]
+        },
+        "processors": {
+          "heading": "Recipients and processors",
+          "body": [
+            "We use the processors listed below. They act on our instructions and only for the stated purpose. Our hosting runs in the EU."
+          ]
+        },
+        "transfers": {
+          "heading": "International transfers",
+          "body": [
+            "Stripe and Resend may process data in the United States. Transfers rely on EU Standard Contractual Clauses and/or the EU-U.S. Data Privacy Framework where applicable. Cloudflare Turnstile is used only when the live CAPTCHA check is enabled."
+          ]
+        },
+        "retention": {
+          "heading": "Retention",
+          "body": [
+            "We keep data only as long as needed for the purposes in the table below. After a domain owner opts out, the suppression entry stays so that we do not scan the domain again."
+          ]
+        },
+        "cookies": {
+          "heading": "Cookies",
+          "body": [
+            "We set only the strictly necessary cookies listed below. We do not use analytics, advertising or cross-site tracking."
+          ]
+        },
+        "rights": {
+          "heading": "Your rights",
+          "body": ["Depending on your location, you have the following rights under the GDPR:"],
+          "items": [
+            "Access to the personal data we hold about you.",
+            "Rectification of inaccurate data.",
+            "Erasure of data when no legal basis remains.",
+            "Restriction of processing while a request is reviewed.",
+            "Data portability in a structured, machine-readable format.",
+            "Objection to processing based on legitimate interests.",
+            "Withdrawal of consent for the future.",
+            "Complaint to a supervisory authority where you live or work."
+          ],
+          "after": ["To exercise a right, email {privacyEmail}. We answer within the statutory period."]
+        },
+        "security": {
+          "heading": "Security and minimisation",
+          "body": [
+            "Audits are passive: we do not exploit, brute force, fuzz, log in, submit forms, guess credentials, send payloads or scan ports. We minimise stored data, redact sensitive tokens, keep secrets in environment variables and apply rate limits and SSRF guards.",
+            "No online service is perfectly secure. We inform affected people and authorities about a personal data breach when the law requires it."
+          ]
+        },
+        "changes": {
+          "heading": "Changes and contact",
+          "body": [
+            "We may update this notice. The version, effective date and change history are shown on this page. Questions: {privacyEmail}."
+          ]
+        }
+      }
+    },
+    "cookies": {
+      "title": "Cookie notice",
+      "summary": "Which cookies VigilForWhat sets, why the language cookie is strictly necessary and how you can control cookies in your browser.",
+      "intro": "This cookie notice explains how VigilForWhat uses cookies and similar technologies.",
+      "sections": {
+        "what": {
+          "heading": "What we use",
+          "body": [
+            "We use one first-party cookie to remember your language choice. We do not use analytics, advertising or cross-site tracking cookies."
+          ]
+        },
+        "current": {
+          "heading": "Cookies we set",
+          "body": ["The table below lists every cookie we set. Each entry is generated from the same source that the application uses."]
+        },
+        "preference": {
+          "heading": "Why no consent banner",
+          "body": [
+            "The language cookie is strictly necessary to remember your choice, so we do not show a consent banner. You can change the language with the language switch on every page."
+          ]
+        },
+        "control": {
+          "heading": "Your control",
+          "body": [
+            "Most browsers let you view, delete and block cookies. If you block the language cookie, the site falls back to the language header or English. Verification links and reports still work."
+          ]
+        },
+        "changes": {
+          "heading": "Changes",
+          "body": ["We update this notice when cookies change. The current version and effective date appear at the top of the page."]
+        }
+      }
+    },
+    "imprint": {
+      "title": "Imprint",
+      "summary": "Provider details, contact addresses, responsibility for content and dispute information for VigilForWhat.",
+      "intro": "Information about the provider of VigilForWhat according to applicable law.",
+      "sections": {
+        "provider": {
+          "heading": "Provider",
+          "body": ["VigilForWhat is operated by the provider below. Placeholder details are replaced through environment variables before launch."]
+        },
+        "contact": {
+          "heading": "Contact",
+          "body": ["Email: {operatorEmail}. Security: {securityEmail}. Privacy: {privacyEmail}. Abuse and opt-out: {abuseEmail}."]
+        },
+        "content": {
+          "heading": "Responsibility for content",
+          "body": [
+            "We prepare the content of this service carefully, but audit findings are observations with automated and human-review flags, not a guarantee of security or legal advice."
+          ]
+        },
+        "dispute": {
+          "heading": "Consumer dispute resolution",
+          "body": [
+            "Consumers may use the EU Online Dispute Resolution platform for disputes about online purchases. We are not obliged to take part in alternative dispute resolution before a consumer arbitration body."
+          ]
+        },
+        "liability": {
+          "heading": "Liability",
+          "body": [
+            "Liability is governed by the terms of use and mandatory law. Nothing in this imprint limits rights that cannot be limited by law."
+          ]
+        },
+        "changes": {
+          "heading": "Changes",
+          "body": ["Provider details are updated here when they change. Current details: version {version}."]
+        }
+      }
+    },
+    "terms": {
+      "title": "Terms of use",
+      "summary": "The contract for passive audits, mini scans and credit packs, withdrawal acknowledgement, acceptable use and liability.",
+      "intro": "These terms govern the use of VigilForWhat, including passive audits, the free mini scan, credit packs and generated reports.",
+      "sections": {
+        "scope": {
+          "heading": "Scope of the service",
+          "body": [
+            "VigilForWhat provides outside-in, passive security observations and hygiene checks. It does not perform penetration testing and does not guarantee that a system is secure or compliant.",
+            "The free mini scan is available only to the domain owner or an authorised representative. Phase 1 M1 audits stay free while credit packs unlock the full report and exports of a mini scan."
+          ]
+        },
+        "contract": {
+          "heading": "How a contract is formed",
+          "body": [
+            "A contract for credits is formed when Stripe confirms payment and we add the credits to your balance. Checkout shows the price, currency, taxes where configured and the withdrawal acknowledgement before payment.",
+            "The audit or mini scan contract starts when you submit a request with valid ownership confirmation for mini scans and we accept it. We may refuse requests that break the acceptable use policy or technical limits."
+          ]
+        },
+        "prices": {
+          "heading": "Credit packs and prices",
+          "body": ["Current credit packs are listed below. The same prices appear on the billing page and in the order confirmation."]
+        },
+        "payment": {
+          "heading": "Payment and credits",
+          "body": [
+            "Payments are processed by Stripe on its hosted Checkout page. We never receive full card data. Credits are stored in a ledger and do not expire unless the law requires otherwise."
+          ]
+        },
+        "withdrawal": {
+          "heading": "Right of withdrawal",
+          "body": [
+            "As a consumer you normally have a statutory right of withdrawal. For digital content you ask us to begin performance immediately. By ticking the acknowledgement before Checkout, you expressly request immediate access and confirm that you lose the withdrawal right once the report is unlocked or downloaded, to the extent permitted by law.",
+            "You can ask billing questions at {operatorEmail}. If an unlock fails for a technical reason, we restore the credit or refund the payment."
+          ]
+        },
+        "use": {
+          "heading": "Permitted use",
+          "body": [
+            "You may use reports for your own assets. You may share findings about a third party only if you are authorised or the findings are public. You may not resell the service or use it to harass others."
+          ]
+        },
+        "noAdvice": {
+          "heading": "No legal or security advice",
+          "body": [
+            "Reports are informational observations with confidence levels and automated or human-review flags. They are not a security warranty, a legal opinion or a compliance certificate."
+          ]
+        },
+        "availability": {
+          "heading": "Availability and changes",
+          "body": [
+            "We work to keep the service available but do not promise uninterrupted access. Maintenance, abuse prevention and provider outages may limit features. Findings can change as DNS, TLS and public configurations change."
+          ]
+        },
+        "liability": {
+          "heading": "Liability",
+          "body": [
+            "We are liable without limitation for intent and gross negligence and as required by mandatory law. For simple negligence we are liable only for breaches of essential obligations and limited to foreseeable typical damage. Liability for lost profit or indirect damage is excluded where the law allows."
+          ]
+        },
+        "law": {
+          "heading": "Applicable law",
+          "body": [
+            "The law of {jurisdiction} applies, excluding its conflict rules. Mandatory consumer protection rules of your residence remain unaffected. The EU Online Dispute Resolution platform is available for consumer disputes."
+          ]
+        },
+        "changes": {
+          "heading": "Changes to these terms",
+          "body": [
+            "We may change these terms for future orders. The version and effective date are shown above. Changes do not affect completed purchases or accrued rights."
+          ]
+        }
+      }
+    },
+    "accessibility": {
+      "title": "Accessibility statement",
+      "summary": "Our accessibility target, self-assessed status, measures, known limitations and how to give feedback.",
+      "intro": "We want VigilForWhat to be usable by as many people as possible.",
+      "sections": {
+        "target": {
+          "heading": "Target and status",
+          "body": ["Our target and self-assessed status are shown below. This is an honest self-assessment, not an external certification."]
+        },
+        "measures": {
+          "heading": "Measures we take",
+          "body": [
+            "The interface uses semantic headings, keyboard reachable controls, visible focus rings, readable contrast and labels for form fields. Reports and legal pages use a single accessible column and a print-safe layout."
+          ]
+        },
+        "limitations": {
+          "heading": "Known limitations",
+          "body": ["Known limitations we are working on:"],
+          "items": [
+            "The embedded PDF uses embedded fonts, but very long domain lists and tables may still need zooming on small phone screens.",
+            "Complex report data is formatted as readable text tables and is not yet fully described by long alternative texts.",
+            "Some helper texts from the earliest audit pages may stay in English in Turkish mode until the remaining forms are localised."
+          ]
+        },
+        "feedback": {
+          "heading": "Feedback",
+          "body": [
+            "If you meet a barrier, email {privacyEmail} with the page, the device and the problem. We answer within the statutory period and record the issue."
+          ]
+        },
+        "enforcement": {
+          "heading": "Enforcement",
+          "body": [
+            "If you are not satisfied, you can contact the supervisory authority for accessibility or data protection where you live. We will help with the contact information."
+          ]
+        }
+      }
+    },
+    "compliance-register": {
+      "title": "Compliance register",
+      "summary": "Technical and organisational measures, processors, retention and cookies in one register generated from the shared source.",
+      "intro": "A single register of the technical and organisational measures behind VigilForWhat. Every table is generated from the shared legal and pricing source.",
+      "sections": {
+        "security": {
+          "heading": "Technical and organisational measures",
+          "body": ["The main safeguards are:"],
+          "items": [
+            "Passive scanning only: DNS resolution, a small number of normal HTTPS requests, TLS metadata and public registries. No exploitation, brute force, fuzzing, logins, form submissions, payloads or port scans.",
+            "SSRF guard blocks private and meta IP ranges, validates redirects, enforces response size limits and timeouts, and applies per-target rate limits.",
+            "Secrets live only in environment variables, never in the repository. Tokens for report access are signed or stored hashed with a server secret.",
+            "Evidence artefacts carry stable IDs and hashes. Reports show rule-set and scoring versions.",
+            "Stripe webhooks are verified with raw-body signatures and processed idempotently. Credits are granted only from signed ledger events.",
+            "Logs omit tokens, card data and unnecessary personal data; email logs avoid message bodies."
+          ]
+        },
+        "processors": {
+          "heading": "Processors and recipients",
+          "body": ["The providers below support the service under our instructions."]
+        },
+        "retention": {
+          "heading": "Retention schedule",
+          "body": ["Records are deleted or anonymised when the period below ends, unless a legal hold applies."]
+        },
+        "cookies": {
+          "heading": "Cookies",
+          "body": ["Only the following cookies are set. The language cookie is strictly necessary and is not used for tracking."]
+        },
+        "frameworks": {
+          "heading": "Legal frameworks and assessments",
+          "body": [
+            "VigilForWhat is designed around GDPR data minimisation, German and EU provider duties where applicable, and NIS2 readiness. This register is a self-assessment and does not claim a certification.",
+            "We keep a data protection impact assessment for passive scanning, a supplier register and an incident response runbook. The threat model is published in the documentation."
+          ]
+        },
+        "changes": {
+          "heading": "Review and contact",
+          "body": ["We review this register when the architecture, providers or legal source change. Contact {securityEmail} for security questions."]
+        }
+      }
+    },
+    "acceptable-use": {
+      "title": "Acceptable use policy",
+      "summary": "What the passive service may be used for, what is prohibited, ownership verification, rate limits and opt-out rights.",
+      "intro": "These rules keep VigilForWhat passive, lawful and safe for domain owners.",
+      "sections": {
+        "permitted": {
+          "heading": "What you may request",
+          "body": [
+            "You may request an M1 audit for a domain you own or are authorised to test, and a mini scan after confirming ownership. The service performs only passive DNS, HTTPS GET and TLS metadata checks."
+          ]
+        },
+        "prohibited": {
+          "heading": "Prohibited use",
+          "body": ["You must not use VigilForWhat to:"],
+          "items": [
+            "Scan domains without ownership or written authorisation for M1/M2 checks.",
+            "Ask us to exploit, brute force, fuzz, log in, submit forms, guess credentials, send payloads or scan ports.",
+            "Harass, stalk or threaten a domain owner, or misuse findings.",
+            "Bypass rate limits, CAPTCHA checks, credit checks or locks.",
+            "Use third-party due diligence to obtain M1 findings without the owner's consent."
+          ]
+        },
+        "ownership": {
+          "heading": "Ownership verification",
+          "body": [
+            "Mini scans require a confirmation of ownership through the domain owner's email or a DNS TXT record. We may refuse or remove requests when ownership is doubtful. Third-party due diligence is limited to public metadata and never includes M1 checks."
+          ]
+        },
+        "limits": {
+          "heading": "Rate limits and caching",
+          "body": [
+            "We apply rate limits per IP address and per target, and a small daily quota of mini scans. We cache results where allowed. Repeated abuse may lead to a temporary or permanent block."
+          ]
+        },
+        "optout": {
+          "heading": "Opt-out for domain owners",
+          "body": [
+            "A domain owner or authorised representative can request an opt-out. We add the domain to a suppression list, keep a minimal record to honour it, and delete related audit records under the retention policy. Use the opt-out page or email {abuseEmail}."
+          ]
+        },
+        "enforcement": {
+          "heading": "Enforcement",
+          "body": [
+            "We investigate reports of misuse and may remove content, refuse service or report unlawful activity to competent authorities. We keep abuse reports under the retention policy."
+          ]
+        },
+        "contact": {
+          "heading": "Contact",
+          "body": [
+            "Questions about these rules: {operatorEmail}. Abuse reports: {abuseEmail}. Security reports: {securityEmail}."
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+
+# Runs the secret scan on staged files before every commit.
+# Enable once per clone with: git config core.hooksPath .githooks
+node scripts/secret-scan.mjs --staged

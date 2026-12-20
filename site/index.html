@@ -1,0 +1,1447 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VigilForWhat — Passive outside-in audits</title>
+    <meta
+      name="description"
+      content="VigilForWhat is a passive, outside-in audit platform. Every observation is sealed in a hash-chained evidence ledger you can verify. Phase 0, 1 and 2 are implemented."
+    />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f4f8ff" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230f766e'/%3E%3Ctext x='32' y='45' font-size='38' font-weight='900' text-anchor='middle' fill='white' font-family='Arial'%3EV%3C/text%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #0b1b2b;
+        --muted: #53657a;
+        --line: rgba(148, 163, 184, 0.3);
+        --font-sans:
+          'Segoe UI Variable Display', 'Segoe UI', ui-sans-serif, system-ui, -apple-system, 'Helvetica Neue', Arial,
+          sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background-color: #f4f8ff;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background-color: #f4f8ff;
+        color: var(--ink);
+        font-family: var(--font-sans);
+        line-height: 1.6;
+        overflow-x: clip;
+        text-rendering: optimizeLegibility;
+      }
+
+      ::selection {
+        background: rgba(45, 212, 191, 0.28);
+        color: #062c2a;
+      }
+
+      :focus-visible {
+        outline: 2px solid #0d9488;
+        outline-offset: 3px;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+
+      html[data-lang='en'] .tr {
+        display: none !important;
+      }
+
+      html[data-lang='tr'] .en {
+        display: none !important;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .sr-only:focus {
+        position: fixed;
+        left: 1rem;
+        top: 1rem;
+        z-index: 60;
+        width: auto;
+        height: auto;
+        margin: 0;
+        clip: auto;
+        border-radius: 12px;
+        background: #0f766e;
+        color: #fff;
+        padding: 0.5rem 1rem;
+        font-weight: 700;
+      }
+
+      /* ---------- Ambient background ---------- */
+      .site-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        overflow: hidden;
+        background:
+          radial-gradient(1100px 680px at 84% -8%, rgba(125, 211, 252, 0.42), transparent 62%),
+          radial-gradient(1000px 620px at -8% 12%, rgba(167, 243, 208, 0.46), transparent 60%),
+          radial-gradient(900px 600px at 52% 112%, rgba(196, 181, 253, 0.28), transparent 62%),
+          linear-gradient(180deg, #f9fcff 0%, #f2f7ff 46%, #f8fbff 100%);
+      }
+
+      .site-backdrop::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(15, 76, 129, 0.055) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(15, 76, 129, 0.055) 1px, transparent 1px);
+        background-size: 56px 56px;
+        -webkit-mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 15%, transparent 78%);
+        mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 15%, transparent 78%);
+      }
+
+      .aurora {
+        position: absolute;
+        border-radius: 999px;
+        filter: blur(84px);
+        pointer-events: none;
+      }
+
+      .aurora-1 {
+        top: -140px;
+        right: -80px;
+        width: 460px;
+        height: 460px;
+        background: rgba(103, 232, 249, 0.42);
+      }
+
+      .aurora-2 {
+        top: 140px;
+        left: -160px;
+        width: 420px;
+        height: 420px;
+        background: rgba(110, 231, 183, 0.4);
+      }
+
+      .aurora-3 {
+        bottom: -180px;
+        left: 36%;
+        width: 520px;
+        height: 420px;
+        background: rgba(196, 181, 253, 0.32);
+      }
+
+      .wrap {
+        margin: 0 auto;
+        width: 100%;
+        max-width: 72rem;
+        padding: 0 1.25rem;
+      }
+
+      /* ---------- Header ---------- */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        padding: 1rem 1.25rem 0;
+      }
+
+      .glass-nav {
+        margin: 0 auto;
+        max-width: 72rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        border: 1px solid rgba(255, 255, 255, 0.92);
+        border-radius: 18px;
+        padding: 0.6rem 0.9rem;
+        background: linear-gradient(150deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.62));
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.95),
+          0 22px 46px -26px rgba(23, 58, 102, 0.35),
+          0 6px 16px -10px rgba(23, 58, 102, 0.16);
+        -webkit-backdrop-filter: blur(20px) saturate(140%);
+        backdrop-filter: blur(20px) saturate(140%);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        text-decoration: none;
+        border-radius: 12px;
+      }
+
+      .logo-mark {
+        display: inline-flex;
+        width: 38px;
+        height: 38px;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        background: linear-gradient(145deg, #5eead4 0%, #14b8a6 38%, #0f766e 78%, #115e59 100%);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.65),
+          0 12px 20px -10px rgba(13, 148, 136, 0.65);
+        color: #fff;
+        font-size: 1.05rem;
+        font-weight: 900;
+        transform: rotate(-6deg);
+      }
+
+      .brand-name {
+        display: flex;
+        flex-direction: column;
+        line-height: 1;
+      }
+
+      .brand-name strong {
+        font-size: 1.02rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #0b1b2b;
+      }
+
+      .brand-name small {
+        margin-top: 0.3rem;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #64748b;
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .lang-switch {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        border: 1px solid rgba(203, 213, 225, 0.7);
+        border-radius: 11px;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 2px;
+      }
+
+      .lang-switch button {
+        border: 0;
+        border-radius: 9px;
+        background: transparent;
+        padding: 0.35rem 0.55rem;
+        color: #475569;
+        font: inherit;
+        font-size: 0.75rem;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .lang-switch button.active {
+        background: linear-gradient(180deg, #2dd4bf, #0d9488);
+        color: #fff;
+        box-shadow: 0 6px 12px -6px rgba(13, 148, 136, 0.65);
+      }
+
+      .header-github {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        border-radius: 11px;
+        background: linear-gradient(180deg, #ffffff 0%, #f1f7fb 100%);
+        padding: 0.5rem 0.8rem;
+        color: #123c44;
+        font-size: 0.8rem;
+        font-weight: 800;
+        text-decoration: none;
+        box-shadow:
+          inset 0 1px 0 #fff,
+          0 10px 20px -14px rgba(20, 57, 102, 0.4);
+        transition: transform 0.2s ease;
+      }
+
+      .header-github:hover {
+        transform: translateY(-1px);
+      }
+
+      .header-github svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      /* ---------- Main ---------- */
+      main {
+        position: relative;
+        z-index: 10;
+        padding: 3.5rem 0 5rem;
+      }
+
+      section {
+        scroll-margin-top: 6.5rem;
+      }
+
+      .stack > * + * {
+        margin-top: 6rem;
+      }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        display: grid;
+        align-items: center;
+        gap: 2.25rem;
+      }
+
+      .eyebrow-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        border: 1px solid rgba(16, 185, 129, 0.26);
+        border-radius: 999px;
+        background: linear-gradient(135deg, rgba(236, 253, 245, 0.95), rgba(240, 249, 255, 0.9));
+        padding: 0.4rem 0.8rem;
+        color: #047857;
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        line-height: 1.2;
+        text-transform: uppercase;
+        box-shadow:
+          inset 0 1px 0 #fff,
+          0 8px 18px -12px rgba(5, 150, 105, 0.5);
+      }
+
+      .status-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: #10b981;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+      }
+
+      h1 {
+        margin: 1.25rem 0 0;
+        font-size: clamp(2.4rem, 5.4vw, 4rem);
+        font-weight: 900;
+        line-height: 1.04;
+        letter-spacing: -0.04em;
+        color: #030b16;
+      }
+
+      .text-gradient {
+        background: linear-gradient(100deg, #0f766e 0%, #0891b2 46%, #4f46e5 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .lead {
+        margin: 1.4rem 0 0;
+        max-width: 38rem;
+        font-size: 1.08rem;
+        line-height: 1.7;
+        color: var(--muted);
+      }
+
+      .actions {
+        margin-top: 1.9rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .btn-3d,
+      .btn-3d-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        border-radius: 14px;
+        padding: 0.82rem 1.3rem;
+        font-size: 0.9rem;
+        font-weight: 800;
+        line-height: 1.2;
+        text-decoration: none;
+        transition:
+          transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+          box-shadow 0.2s ease;
+      }
+
+      .btn-3d {
+        border: 1px solid rgba(13, 148, 136, 0.55);
+        color: #fff;
+        background: linear-gradient(180deg, #2dd4bf 0%, #0d9488 52%, #0f766e 100%);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.5),
+          inset 0 -2px 0 rgba(4, 78, 70, 0.35),
+          0 16px 28px -12px rgba(13, 148, 136, 0.68);
+      }
+
+      .btn-3d:hover,
+      .btn-3d-secondary:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn-3d-secondary {
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        color: #123c44;
+        background: linear-gradient(180deg, #ffffff 0%, #f1f7fb 100%);
+        box-shadow:
+          inset 0 1px 0 #fff,
+          0 12px 24px -16px rgba(20, 57, 102, 0.4);
+      }
+
+      .trust-list {
+        margin: 1.6rem 0 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.5rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #526174;
+      }
+
+      .trust-list li {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .feature-tick {
+        display: inline-flex;
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        background: linear-gradient(145deg, #5eead4, #0d9488);
+        color: #fff;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.55),
+          0 6px 10px -6px rgba(13, 148, 136, 0.7);
+      }
+
+      .feature-tick svg {
+        width: 12px;
+        height: 12px;
+      }
+
+      /* ---------- Glass cards ---------- */
+      .glass-card {
+        position: relative;
+        border: 1px solid rgba(255, 255, 255, 0.92);
+        border-radius: 28px;
+        background: linear-gradient(150deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.68));
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.95),
+          0 30px 62px -36px rgba(20, 57, 102, 0.34),
+          0 10px 24px -18px rgba(20, 57, 102, 0.2);
+        -webkit-backdrop-filter: blur(18px) saturate(130%);
+        backdrop-filter: blur(18px) saturate(130%);
+      }
+
+      .screenshot-card {
+        overflow: hidden;
+        padding: 0.65rem;
+      }
+
+      .screenshot-frame {
+        overflow: hidden;
+        border-radius: 22px;
+        border: 1px solid rgba(203, 213, 225, 0.6);
+        background: #f4f8ff;
+      }
+
+      .screenshot-frame img {
+        width: 100%;
+        aspect-ratio: 1280 / 900;
+        object-fit: cover;
+        object-position: top center;
+      }
+
+      .screenshot-caption {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.35rem 1rem;
+        padding: 0.75rem 0.9rem 0.35rem;
+        font-size: 0.78rem;
+        color: #64748b;
+      }
+
+      /* ---------- Stat cards ---------- */
+      .hero > *,
+      .grid-3 > *,
+      .grid-features > *,
+      .safety-grid > *,
+      .run-grid > * {
+        min-width: 0;
+      }
+
+      .grid-3 {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .stat {
+        padding: 1.5rem;
+      }
+
+      .stat strong {
+        display: block;
+        font-size: 1.85rem;
+        font-weight: 900;
+        letter-spacing: -0.03em;
+        color: #030b16;
+        line-height: 1.15;
+      }
+
+      .stat strong em {
+        font-style: normal;
+        font-size: 1.15rem;
+        font-weight: 800;
+      }
+
+      .stat p {
+        margin: 0.5rem 0 0;
+        font-size: 0.875rem;
+        color: #526174;
+      }
+
+      /* ---------- Section headers ---------- */
+      .section-head {
+        max-width: 44rem;
+      }
+
+      .section-head.center {
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .eyebrow {
+        margin: 0;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #0f766e;
+      }
+
+      h2 {
+        margin: 0.7rem 0 0;
+        font-size: clamp(1.8rem, 3.4vw, 2.35rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.15;
+        color: #030b16;
+      }
+
+      .section-head p.sub {
+        margin: 0.9rem 0 0;
+        color: #526174;
+        font-size: 0.98rem;
+      }
+
+      /* ---------- Feature grid ---------- */
+      .grid-features {
+        margin-top: 2.25rem;
+        display: grid;
+        gap: 1.25rem;
+      }
+
+      .feature-card {
+        padding: 1.6rem;
+      }
+
+      .icon-tile {
+        display: inline-flex;
+        width: 48px;
+        height: 48px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        border-radius: 15px;
+        box-shadow:
+          inset 0 1px 0 #fff,
+          0 14px 24px -14px rgba(15, 58, 110, 0.38);
+      }
+
+      .icon-tile svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      .icon-teal {
+        background: linear-gradient(145deg, #ffffff, #d9f7ef);
+        color: #0f766e;
+      }
+
+      .icon-sky {
+        background: linear-gradient(145deg, #ffffff, #dbeefe);
+        color: #0369a1;
+      }
+
+      .icon-violet {
+        background: linear-gradient(145deg, #ffffff, #e8e4ff);
+        color: #5b4bc4;
+      }
+
+      .icon-amber {
+        background: linear-gradient(145deg, #ffffff, #fdecc8);
+        color: #b45309;
+      }
+
+      .feature-card h3 {
+        margin: 1rem 0 0;
+        font-size: 1.05rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #0b1b2b;
+      }
+
+      .feature-card p {
+        margin: 0.55rem 0 0;
+        font-size: 0.9rem;
+        line-height: 1.65;
+        color: #526174;
+      }
+
+      /* ---------- Safety ---------- */
+      .safety-card {
+        padding: 2rem 1.6rem;
+      }
+
+      .safety-grid {
+        margin-top: 1.75rem;
+        display: grid;
+        gap: 0.8rem;
+      }
+
+      .safety-item {
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.7);
+        padding: 1.1rem;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.95),
+          0 18px 32px -26px rgba(20, 57, 102, 0.38);
+      }
+
+      .safety-item h3 {
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 0.92rem;
+        font-weight: 800;
+        color: #0b1b2b;
+      }
+
+      .step-coin {
+        display: inline-flex;
+        width: 28px;
+        height: 28px;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        background: linear-gradient(150deg, #5eead4 0%, #14b8a6 42%, #0f766e 100%);
+        color: #fff;
+        font-size: 0.72rem;
+        font-weight: 900;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.65),
+          0 10px 14px -8px rgba(13, 148, 136, 0.65);
+      }
+
+      .safety-item p {
+        margin: 0.5rem 0 0;
+        font-size: 0.86rem;
+        line-height: 1.6;
+        color: #526174;
+      }
+
+      /* ---------- Phases table ---------- */
+      .table-card {
+        margin-top: 2rem;
+        overflow: hidden;
+      }
+
+      .table-scroll {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+      }
+
+      th,
+      td {
+        padding: 0.85rem 1.1rem;
+        text-align: left;
+        vertical-align: top;
+        border-bottom: 1px solid rgba(203, 213, 225, 0.45);
+      }
+
+      thead th {
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #64748b;
+        background: rgba(255, 255, 255, 0.55);
+      }
+
+      tbody tr:last-child td {
+        border-bottom: 0;
+      }
+
+      td.phase {
+        font-weight: 800;
+        color: #0b1b2b;
+        white-space: nowrap;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        padding: 0.2rem 0.6rem;
+        font-size: 0.68rem;
+        font-weight: 800;
+        white-space: nowrap;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      }
+
+      .chip-mint {
+        border: 1px solid rgba(16, 185, 129, 0.24);
+        background: #ecfdf5;
+        color: #047857;
+      }
+
+      .chip-amber {
+        border: 1px solid rgba(245, 158, 11, 0.28);
+        background: #fffbeb;
+        color: #b45309;
+      }
+
+      /* ---------- Run locally ---------- */
+      .run-grid {
+        display: grid;
+        gap: 1.25rem;
+        margin-top: 2rem;
+      }
+
+      .run-card {
+        padding: 1.75rem;
+      }
+
+      .run-card h3 {
+        margin: 0;
+        font-size: 1.02rem;
+        font-weight: 800;
+        color: #0b1b2b;
+      }
+
+      .run-card p {
+        margin: 0.6rem 0 0;
+        font-size: 0.9rem;
+        line-height: 1.65;
+        color: #526174;
+      }
+
+      .code-premium {
+        margin: 1rem 0 0;
+        max-width: 100%;
+        overflow-x: auto;
+        border: 1px solid rgba(203, 213, 225, 0.75);
+        border-radius: 14px;
+        background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+        padding: 0.85rem 1rem;
+        color: #0f172a;
+        font-size: 0.82rem;
+        line-height: 1.65;
+        box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.05);
+      }
+
+      .code-premium .c {
+        color: #64748b;
+      }
+
+      .note {
+        margin: 0.9rem 0 0;
+        border: 1px solid rgba(125, 211, 252, 0.5);
+        border-radius: 14px;
+        background: rgba(240, 249, 255, 0.8);
+        padding: 0.85rem 1rem;
+        font-size: 0.86rem;
+        line-height: 1.65;
+        color: #334155;
+      }
+
+      /* ---------- Footer ---------- */
+      footer {
+        position: relative;
+        z-index: 10;
+        padding: 0 1.25rem 2.25rem;
+      }
+
+      .footer-card {
+        padding: 2rem 1.6rem;
+      }
+
+      .footer-top {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.25rem;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+
+      .footer-brand p {
+        margin: 0.8rem 0 0;
+        max-width: 34rem;
+        font-size: 0.86rem;
+        line-height: 1.65;
+        color: #526174;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem 1.25rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-size: 0.86rem;
+        font-weight: 700;
+      }
+
+      .footer-links a {
+        color: #0f766e;
+        text-decoration: underline;
+        text-decoration-color: rgba(13, 148, 136, 0.4);
+        text-underline-offset: 3px;
+      }
+
+      .footer-links a:hover {
+        color: #115e59;
+      }
+
+      .footer-bottom {
+        margin: 1.5rem 0 0;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(203, 213, 225, 0.55);
+        font-size: 0.78rem;
+        color: #64748b;
+      }
+
+      @media (min-width: 720px) {
+        .grid-3 {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .grid-features {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .safety-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .run-grid {
+          grid-template-columns: 1.15fr 0.85fr;
+        }
+
+        .safety-card {
+          padding: 2.5rem;
+        }
+
+        .footer-card {
+          padding: 2.25rem 2.5rem;
+        }
+      }
+
+      @media (min-width: 960px) {
+        .hero {
+          grid-template-columns: 1.05fr 0.95fr;
+          gap: 2.5rem;
+        }
+
+        .grid-features {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 560px) {
+        .brand-name small {
+          display: none;
+        }
+
+        .header-github span {
+          display: none;
+        }
+
+        main {
+          padding-top: 2.5rem;
+        }
+
+        .stack > * + * {
+          margin-top: 4rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        * {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="site-backdrop" aria-hidden="true">
+      <span class="aurora aurora-1"></span>
+      <span class="aurora aurora-2"></span>
+      <span class="aurora aurora-3"></span>
+    </div>
+
+    <a class="sr-only" href="#main">
+      <span class="en">Skip to main content</span><span class="tr">Ana içeriğe geç</span>
+    </a>
+
+    <header>
+      <div class="glass-nav">
+        <a class="brand" href="#top">
+          <span class="logo-mark" aria-hidden="true">V</span>
+          <span class="brand-name">
+            <strong>VigilForWhat</strong>
+            <small><span class="en">Passive security audits</span><span class="tr">Pasif güvenlik denetimleri</span></small>
+          </span>
+        </a>
+        <div class="nav-actions">
+          <div class="lang-switch" role="group" aria-label="Language / Dil">
+            <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+            <button type="button" data-set-lang="tr" aria-pressed="false">TR</button>
+          </div>
+          <a class="header-github" href="https://github.com/ErdalBirinci/VigilForWhat" rel="noopener">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path
+                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+              />
+            </svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="wrap stack" tabindex="-1">
+      <section class="hero" id="top" aria-labelledby="hero-heading">
+        <div>
+          <p class="eyebrow-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="en">Open source · Phase 0–2 implemented</span>
+            <span class="tr">Açık kaynak · Faz 0–2 tamamlandı</span>
+          </p>
+          <h1 id="hero-heading">
+            <span class="en">See your domain the way the <span class="text-gradient">outside world</span> does.</span>
+            <span class="tr">Alan adınıza <span class="text-gradient">dış dünyanın</span> gözünden bakın.</span>
+          </h1>
+          <p class="lead">
+            <span class="en">
+              VigilForWhat checks public records and public-facing services without touching anything private. Every
+              finding is recorded as an observation, sealed in a hash-chained evidence ledger, and printed with the rule
+              version that produced it.
+            </span>
+            <span class="tr">
+              VigilForWhat özel hiçbir şeye dokunmadan herkese açık kayıtları ve dışa açık servisleri kontrol eder. Her
+              bulgu bir gözlem olarak kaydedilir, karma zincirli kanıt defterine mühürlenir ve onu üreten kural sürümüyle
+              birlikte raporlanır.
+            </span>
+          </p>
+          <div class="actions">
+            <a class="btn-3d" href="https://github.com/ErdalBirinci/VigilForWhat" rel="noopener">
+              <span class="en">View the repository</span>
+              <span class="tr">Depoyu görüntüle</span>
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4 10h12m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a
+              class="btn-3d-secondary"
+              href="https://github.com/ErdalBirinci/VigilForWhat/blob/main/README.md"
+              rel="noopener"
+            >
+              <span class="en">Read the documentation</span>
+              <span class="tr">Belgeleri oku</span>
+            </a>
+          </div>
+          <ul class="trust-list">
+            <li>
+              <span class="feature-tick" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none"><path d="m5 10.5 3.2 3.2L15 6.8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </span>
+              <span class="en">No exploitation or port scans</span>
+              <span class="tr">Sömürü veya port taraması yok</span>
+            </li>
+            <li>
+              <span class="feature-tick" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none"><path d="m5 10.5 3.2 3.2L15 6.8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </span>
+              <span class="en">Ownership verified first</span>
+              <span class="tr">Önce sahiplik doğrulanır</span>
+            </li>
+            <li>
+              <span class="feature-tick" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none"><path d="m5 10.5 3.2 3.2L15 6.8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </span>
+              <span class="en">Evidence sealed with SHA-256</span>
+              <span class="tr">Kanıtlar SHA-256 ile mühürlenir</span>
+            </li>
+          </ul>
+        </div>
+
+        <figure class="glass-card screenshot-card" style="margin: 0">
+          <div class="screenshot-frame">
+            <img
+              src="screenshot.png"
+              width="1280"
+              height="900"
+              alt="VigilForWhat web app landing page in the open glass theme"
+            />
+          </div>
+          <figcaption class="screenshot-caption">
+            <span class="en">Web app landing page · open glass theme</span>
+            <span class="tr">Web uygulaması ana sayfası · açık cam teması</span>
+            <span class="en">Runs locally with Node.js</span>
+            <span class="tr">Node.js ile yerelde çalışır</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section aria-label="Key facts">
+        <div class="grid-3">
+          <div class="glass-card stat">
+            <strong>44 <em><span class="en">rules</span><span class="tr">kural</span></em></strong>
+            <p>
+              <span class="en">Versioned checks in module M1, printed on every report.</span>
+              <span class="tr">M1 modülündeki sürümlü kontroller her raporda yazılıdır.</span>
+            </p>
+          </div>
+          <div class="glass-card stat">
+            <strong>0 <em><span class="en">intrusive probes</span><span class="tr">müdahaleci istek</span></em></strong>
+            <p>
+              <span class="en">No exploitation, payloads, credential guessing or port scans.</span>
+              <span class="tr">Sömürü, zararlı veri, parola tahmini veya port taraması yok.</span>
+            </p>
+          </div>
+          <div class="glass-card stat">
+            <strong><span class="text-gradient">SHA-256 <span class="en">ledger</span><span class="tr">defter</span></span></strong>
+            <p>
+              <span class="en">Every observation is hash-chained and openly verifiable.</span>
+              <span class="tr">Her gözlem karma zincirine bağlanır ve açıkça doğrulanabilir.</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="features-heading">
+        <div class="section-head">
+          <p class="eyebrow"><span class="en">What is implemented</span><span class="tr">Neler tamamlandı</span></p>
+          <h2 id="features-heading">
+            <span class="en">Phase 0, 1 and 2 are in the repository</span>
+            <span class="tr">Faz 0, 1 ve 2 depoda hazır</span>
+          </h2>
+          <p class="sub">
+            <span class="en">
+              A pnpm monorepo with a Next.js web app, a Fastify API and worker, shared packages, versioned rule files,
+              legal page generation and offline tests.
+            </span>
+            <span class="tr">
+              Next.js web uygulaması, Fastify API ve çalışanı, paylaşılan paketler, sürümlü kural dosyaları, hukuki sayfa
+              üretimi ve çevrimdışı testler içeren bir pnpm monorepo'su.
+            </span>
+          </p>
+        </div>
+
+        <div class="grid-features">
+          <article class="glass-card feature-card">
+            <span class="icon-tile icon-teal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4zM4 8l8 5 8-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </span>
+            <h3><span class="en">Module M1: email and domain security</span><span class="tr">M1 modülü: e-posta ve alan adı güvenliği</span></h3>
+            <p>
+              <span class="en">
+                44 versioned rules check SPF, DKIM, DMARC, MTA-STS, TLS-RPT, DNSSEC, CAA, NS and MX hygiene, STARTTLS on
+                MX hosts, RDAP registration data and dangling records.
+              </span>
+              <span class="tr">
+                44 sürümlü kural; SPF, DKIM, DMARC, MTA-STS, TLS-RPT, DNSSEC, CAA, NS ve MX hijyeni, MX sunucularında
+                STARTTLS, RDAP kayıt verisi ve sarkan kayıtları kontrol eder.
+              </span>
+            </p>
+          </article>
+
+          <article class="glass-card feature-card">
+            <span class="icon-tile icon-sky" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 5 6v5c0 4.4 2.9 7.6 7 9 4.1-1.4 7-4.6 7-9V6l-7-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /><path d="m9 12 2.2 2.2L15 9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </span>
+            <h3><span class="en">Tamper-evident evidence ledger</span><span class="tr">Kurcalamaya kanıt sunan kanıt defteri</span></h3>
+            <p>
+              <span class="en">
+                Every observation is chained with SHA-256. The public verify page recomputes the whole chain and checks
+                the sealed head hash, entry count and rule version.
+              </span>
+              <span class="tr">
+                Her gözlem SHA-256 ile zincirlenir. Herkese açık doğrulama sayfası tüm zinciri yeniden hesaplar; uç
+                karmayı, kayıt sayısını ve kural sürümünü kontrol eder.
+              </span>
+            </p>
+          </article>
+
+          <article class="glass-card feature-card">
+            <span class="icon-tile icon-violet" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M7 3h7l5 5v13H7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /><path d="M14 3v5h5M10 13h6M10 17h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+            </span>
+            <h3><span class="en">Reports in English and Turkish</span><span class="tr">İngilizce ve Türkçe raporlar</span></h3>
+            <p>
+              <span class="en">
+                Self-contained HTML, deterministic A4 PDF with an embedded font and QR code, JSON export and CSV export
+                with formula guarding.
+              </span>
+              <span class="tr">
+                Kendi kendine yeten HTML, gömülü yazı tipi ve QR kodlu belirlenimci A4 PDF, JSON dışa aktarımı ve formül
+                korumalı CSV dışa aktarımı.
+              </span>
+            </p>
+          </article>
+
+          <article class="glass-card feature-card">
+            <span class="icon-tile icon-amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="m13 2-8 12h6l-1 8 8-12h-6l1-8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></svg>
+            </span>
+            <h3><span class="en">Free mini scan</span><span class="tr">Ücretsiz mini tarama</span></h3>
+            <p>
+              <span class="en">
+                A limited passive check with CAPTCHA and rate limits. The summary is free; one credit unlocks the full
+                report. Ownership proof is required before any check runs.
+              </span>
+              <span class="tr">
+                CAPTCHA ve hız sınırları olan sınırlı pasif kontrol. Özet ücretsizdir; tam raporu bir kredi açar. Kontrol
+                başlamadan önce sahiplik kanıtı gerekir.
+              </span>
+            </p>
+          </article>
+
+          <article class="glass-card feature-card">
+            <span class="icon-tile icon-teal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8" /><path d="M3 10h18M7 14.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+            </span>
+            <h3><span class="en">Credits, Stripe adapters and email</span><span class="tr">Krediler, Stripe adaptörleri ve e-posta</span></h3>
+            <p>
+              <span class="en">
+                Hosted Stripe Checkout, signed webhooks, atomic credit accounts, Resend email adapter, and offline fakes
+                for every external service. Real keys are needed for live use.
+              </span>
+              <span class="tr">
+                Barındırılan Stripe Checkout, imzalı web kancaları, atomik kredi hesapları, Resend e-posta adaptörü ve
+                tüm dış servisler için çevrimdışı sahteler. Canlı kullanım için gerçek anahtarlar gerekir.
+              </span>
+            </p>
+          </article>
+
+          <article class="glass-card feature-card">
+            <span class="icon-tile icon-sky" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 4v16M5 8h14M6.5 8l-2 5a2.2 2.2 0 0 0 4 0l-2-5Zm11 0-2 5a2.2 2.2 0 0 0 4 0l-2-5ZM8 20h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </span>
+            <h3><span class="en">Legal pages from one source</span><span class="tr">Tek kaynaktan hukuki sayfalar</span></h3>
+            <p>
+              <span class="en">
+                Privacy, cookies, imprint, terms, accessibility, compliance register and acceptable use are generated in
+                EN and TR. A consistency check fails the build on drift.
+              </span>
+              <span class="tr">
+                Gizlilik, çerezler, yasal bilgiler, şartlar, erişilebilirlik, uyum kaydı ve kabul edilebilir kullanım EN
+                ve TR olarak üretilir. Tutarlılık kontrolü kaymayı derlemeyi durdurarak engeller.
+              </span>
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="glass-card safety-card" aria-labelledby="safety-heading">
+        <div class="section-head">
+          <p class="eyebrow"><span class="en">Built to stay passive</span><span class="tr">Pasif kalmak için tasarlandı</span></p>
+          <h2 id="safety-heading">
+            <span class="en">Limits enforced in code, not only promised.</span>
+            <span class="tr">Sınırlar yalnızca söz değil, kodla uygulanır.</span>
+          </h2>
+          <p class="sub">
+            <span class="en">
+              Passive means passive. When a public source does not answer, the report says “source unavailable” instead
+              of reporting a clean result.
+            </span>
+            <span class="tr">
+              Pasif, pasif demektir. Bir kamu kaynağı yanıt vermezse rapor temiz sonuç yerine “kaynak kullanılamıyor”
+              yazar.
+            </span>
+          </p>
+        </div>
+
+        <div class="safety-grid">
+          <div class="safety-item">
+            <h3><span class="step-coin">1</span><span class="en">No exploitation</span><span class="tr">Sömürü yok</span></h3>
+            <p>
+              <span class="en">No logins, form submissions, credential guessing, payloads, brute force, fuzzing or port scans.</span>
+              <span class="tr">Giriş, form gönderimi, parola tahmini, zararlı veri, kaba kuvvet, bulanık test veya port taraması yok.</span>
+            </p>
+          </div>
+          <div class="safety-item">
+            <h3><span class="step-coin">2</span><span class="en">SSRF guard on every fetch</span><span class="tr">Her istekte SSRF koruması</span></h3>
+            <p>
+              <span class="en">Private ranges, localhost, link-local and cloud metadata addresses are refused, including after redirects. Only ports 443 and 25 are used.</span>
+              <span class="tr">Özel aralıklar, localhost, bağlantı-yerel ve bulut meta veri adresleri; yönlendirmeler sonrasında da reddedilir. Yalnızca 443 ve 25 portları kullanılır.</span>
+            </p>
+          </div>
+          <div class="safety-item">
+            <h3><span class="step-coin">3</span><span class="en">Politeness by default</span><span class="tr">Varsayılan olarak nazik davranış</span></h3>
+            <p>
+              <span class="en">A clear User-Agent with a contact URL, at most one request per second per host, per-target budgets, timeouts and a circuit breaker.</span>
+              <span class="tr">İletişim adresi içeren açık bir User-Agent, ana sunucu başına saniyede en fazla bir istek, hedef bütçesi, zaman aşımları ve devre kesici.</span>
+            </p>
+          </div>
+          <div class="safety-item">
+            <h3><span class="step-coin">4</span><span class="en">Sensitive targets refused</span><span class="tr">Hassas hedefler reddedilir</span></h3>
+            <p>
+              <span class="en">Government, military, critical-infrastructure and healthcare domains are blocked unless an explicit, reason-logged admin override exists.</span>
+              <span class="tr">Kamu, askeri, kritik altyapı ve sağlık alan adları; açık ve gerekçesi kaydedilmiş bir yönetici istisnası olmadıkça engellenir.</span>
+            </p>
+          </div>
+          <div class="safety-item">
+            <h3><span class="step-coin">5</span><span class="en">Ownership proof first</span><span class="tr">Önce sahiplik kanıtı</span></h3>
+            <p>
+              <span class="en">The audit will not run until a DNS TXT record or a verification file proves control of the domain.</span>
+              <span class="tr">Bir DNS TXT kaydı veya doğrulama dosyası alan adı üzerinde kontrolü kanıtlayana kadar denetim çalışmaz.</span>
+            </p>
+          </div>
+          <div class="safety-item">
+            <h3><span class="step-coin">6</span><span class="en">Opt-out and abuse reporting</span><span class="tr">Çıkış ve kötüye kullanım bildirimi</span></h3>
+            <p>
+              <span class="en">Domain owners can suppress a domain from future audits. Findings carry confidence levels and review flags, not legal conclusions.</span>
+              <span class="tr">Alan adı sahipleri bir alan adını gelecekteki denetimlerden çıkarabilir. Bulgular güven düzeyi ve inceleme işareti taşır; hukuki sonuç değildir.</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="phases-heading">
+        <div class="section-head">
+          <p class="eyebrow"><span class="en">Phases</span><span class="tr">Fazlar</span></p>
+          <h2 id="phases-heading"><span class="en">Where the project stands</span><span class="tr">Proje nerede</span></h2>
+        </div>
+
+        <div class="glass-card table-card">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col"><span class="en">Phase</span><span class="tr">Faz</span></th>
+                  <th scope="col"><span class="en">Scope</span><span class="tr">Kapsam</span></th>
+                  <th scope="col"><span class="en">Status</span><span class="tr">Durum</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="phase">0</td>
+                  <td>
+                    <span class="en">Monorepo, tooling, CI, Docker Compose, database schema, config, SSRF-safe HTTP/DNS client, rule format, evidence ledger.</span>
+                    <span class="tr">Monorepo, araçlar, CI, Docker Compose, veritabanı şeması, yapılandırma, SSRF güvenli HTTP/DNS istemcisi, kural biçimi, kanıt defteri.</span>
+                  </td>
+                  <td><span class="chip chip-mint"><span class="en">Implemented</span><span class="tr">Tamamlandı</span></span></td>
+                </tr>
+                <tr>
+                  <td class="phase">1</td>
+                  <td>
+                    <span class="en">M1 email and domain security: input form, ownership verification, job queue, findings, scoring, JSON export, ledger sealing, verify page, HTML report.</span>
+                    <span class="tr">M1 e-posta ve alan adı güvenliği: giriş formu, sahiplik doğrulaması, iş kuyruğu, bulgular, puanlama, JSON dışa aktarımı, defter mührü, doğrulama sayfası, HTML rapor.</span>
+                  </td>
+                  <td><span class="chip chip-mint"><span class="en">Implemented</span><span class="tr">Tamamlandı</span></span></td>
+                </tr>
+                <tr>
+                  <td class="phase">2</td>
+                  <td>
+                    <span class="en">PDF report, EN/TR i18n, free mini scan, Stripe credits, email delivery, legal pages generator.</span>
+                    <span class="tr">PDF rapor, EN/TR dil desteği, ücretsiz mini tarama, Stripe kredileri, e-posta gönderimi, hukuki sayfa üreticisi.</span>
+                  </td>
+                  <td><span class="chip chip-mint"><span class="en">Implemented</span><span class="tr">Tamamlandı</span></span></td>
+                </tr>
+                <tr>
+                  <td class="phase">3–9</td>
+                  <td>
+                    <span class="en">M2–M9 modules, accounts and workspaces, API keys, webhooks, white-label, hardening.</span>
+                    <span class="tr">M2–M9 modülleri, hesaplar ve çalışma alanları, API anahtarları, web kancaları, beyaz etiket, sertleştirme.</span>
+                  </td>
+                  <td><span class="chip chip-amber"><span class="en">Not started</span><span class="tr">Başlanmadı</span></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="run-heading">
+        <div class="section-head">
+          <p class="eyebrow"><span class="en">Run locally</span><span class="tr">Yerelde çalıştır</span></p>
+          <h2 id="run-heading"><span class="en">Start the full app in three commands</span><span class="tr">Tam uygulamayı üç komutla başlatın</span></h2>
+        </div>
+
+        <div class="run-grid">
+          <div class="glass-card run-card">
+            <h3><span class="en">Requirements: Node.js 22 or newer and pnpm 9.15.4</span><span class="tr">Gereksinimler: Node.js 22 veya üzeri ve pnpm 9.15.4</span></h3>
+            <pre class="code-premium"><code>pnpm install
+pnpm dev:api   <span class="c"># API on http://127.0.0.1:3001</span>
+pnpm dev:web   <span class="c"># web on http://127.0.0.1:3000</span></code></pre>
+            <p>
+              <span class="en">No .env file is needed for the defaults. The API uses a JSON store, an in-process queue and local artefacts under .data.</span>
+              <span class="tr">Varsayılanlar için .env dosyası gerekmez. API; JSON deposu, süreç içi kuyruk ve .data altında yerel artefaktlar kullanır.</span>
+            </p>
+          </div>
+          <div class="glass-card run-card">
+            <h3><span class="en">About this page</span><span class="tr">Bu sayfa hakkında</span></h3>
+            <p>
+              <span class="en">
+                GitHub Pages serves static files only. The full VigilForWhat app (Next.js web, Fastify API and worker)
+                needs a Node.js server, so this page shows the project overview and the screenshot above is taken from
+                the running app.
+              </span>
+              <span class="tr">
+                GitHub Pages yalnızca statik dosyalar sunar. Tam VigilForWhat uygulaması (Next.js web, Fastify API ve
+                çalışan) bir Node.js sunucusu ister; bu nedenle bu sayfa proje özetini gösterir ve yukarıdaki ekran
+                görüntüsü çalışan uygulamadan alınmıştır.
+              </span>
+            </p>
+            <p class="note">
+              <span class="en">Code, setup steps, checks and known limitations are in the README and docs folder of the repository.</span>
+              <span class="tr">Kod, kurulum adımları, kontroller ve bilinen sınırlamalar depodaki README ve docs klasöründedir.</span>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <div class="glass-card footer-card">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="brand" href="#top">
+              <span class="logo-mark" aria-hidden="true">V</span>
+              <span class="brand-name"><strong>VigilForWhat</strong></span>
+            </a>
+            <p>
+              <span class="en">
+                Passive, outside-in audits from public sources. Findings are observations with confidence levels, not
+                legal conclusions or certifications.
+              </span>
+              <span class="tr">
+                Herkese açık kaynaklardan pasif, dışarıdan denetimler. Bulgular güven düzeyi olan gözlemlerdir; hukuki
+                sonuç veya sertifika değildir.
+              </span>
+            </p>
+          </div>
+          <ul class="footer-links">
+            <li><a href="https://github.com/ErdalBirinci/VigilForWhat" rel="noopener">GitHub</a></li>
+            <li><a href="https://github.com/ErdalBirinci/VigilForWhat/blob/main/README.md" rel="noopener">README</a></li>
+            <li><a href="https://github.com/ErdalBirinci/VigilForWhat/tree/main/docs" rel="noopener">Docs</a></li>
+            <li><a href="https://github.com/ErdalBirinci/VigilForWhat/blob/main/CHANGELOG.md" rel="noopener">Changelog</a></li>
+            <li><a href="https://github.com/ErdalBirinci/VigilForWhat/actions" rel="noopener">CI</a></li>
+          </ul>
+        </div>
+        <p class="footer-bottom">
+          <span class="en">VigilForWhat · Static project page hosted on GitHub Pages.</span>
+          <span class="tr">VigilForWhat · GitHub Pages üzerinde barındırılan statik proje sayfası.</span>
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var buttons = document.querySelectorAll('[data-set-lang]');
+
+        function setLang(lang) {
+          root.setAttribute('data-lang', lang);
+          root.setAttribute('lang', lang);
+          for (var i = 0; i < buttons.length; i += 1) {
+            var active = buttons[i].getAttribute('data-set-lang') === lang;
+            buttons[i].classList.toggle('active', active);
+            buttons[i].setAttribute('aria-pressed', active ? 'true' : 'false');
+          }
+        }
+
+        for (var i = 0; i < buttons.length; i += 1) {
+          buttons[i].addEventListener('click', function (event) {
+            var lang = event.currentTarget.getAttribute('data-set-lang');
+            if (lang === 'en' || lang === 'tr') setLang(lang);
+          });
+        }
+
+        var param = null;
+        try {
+          param = new URLSearchParams(window.location.search).get('lang');
+        } catch (error) {
+          param = null;
+        }
+        if (param !== 'en' && param !== 'tr') {
+          var nav = (navigator.language || '').toLowerCase();
+          if (nav.indexOf('tr') === 0) param = 'tr';
+        }
+        if (param === 'tr' || param === 'en') setLang(param);
+      })();
+    </script>
+  </body>
+</html>

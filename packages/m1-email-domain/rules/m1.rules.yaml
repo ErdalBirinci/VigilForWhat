@@ -1,0 +1,703 @@
+schemaVersion: 1
+moduleId: M1
+moduleVersion: "1.0.0"
+title: Email and domain security
+ruleVersion: "M1-2026.12.1"
+
+rules:
+  - id: M1-SOURCE-UNAVAILABLE
+    title: One or more public data sources were unavailable
+    description: >-
+      A check could not complete because a DNS, HTTP, RDAP, DNSSEC or SMTP source did not answer.
+      The report says "source unavailable" and does not treat the check as passed or failed.
+    severity: info
+    weight: 0
+    confidence: low
+    needsHumanVerification: true
+    remediation: >-
+      No action is required from the domain owner. Re-run the audit later. If the same source stays
+      unavailable, ask the provider of that source to restore service or use another validating resolver.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(f)"
+        note: Reference only. Source availability is not a compliance failure.
+      - framework: ISO_27001
+        clause: "A.5.7"
+        note: Reference only.
+
+  - id: M1-SPF-MISSING
+    title: No SPF record was found
+    description: The domain publishes no TXT record that starts with v=spf1.
+    severity: high
+    weight: 12
+    confidence: high
+    needsHumanVerification: false
+    remediation: >-
+      Publish one SPF TXT record that lists only the systems that send mail for the domain and ends
+      with -all (or ~all while you migrate). Example: "v=spf1 include:_spf.mailprovider.example -all".
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(j)"
+      - framework: DORA
+        clause: "Art. 9(3)"
+      - framework: ISO_27001
+        clause: "A.8.20"
+
+  - id: M1-SPF-MULTIPLE
+    title: More than one SPF record was found
+    description: RFC 7208 permits only one SPF record per domain name. Multiple records cause a permanent error.
+    severity: medium
+    weight: 6
+    confidence: high
+    needsHumanVerification: false
+    remediation: >-
+      Merge all senders into one SPF TXT record and remove the other v=spf1 records at the same name.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(j)"
+      - framework: ISO_27001
+        clause: "A.8.20"
+
+  - id: M1-SPF-SYNTAX
+    title: The SPF record has syntax errors
+    description: One or more SPF terms do not follow RFC 7208 syntax, so receivers may ignore the whole record.
+    severity: medium
+    weight: 6
+    confidence: high
+    needsHumanVerification: false
+    remediation: >-
+      Correct the listed terms. Check IP address forms, CIDR prefix lengths, mechanism names and
+      domain values. Test the record with an SPF validation tool before publishing.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(j)"
+      - framework: ISO_27001
+        clause: "A.8.20"
+
+  - id: M1-SPF-TOO-MANY-LOOKUPS
+    title: The SPF record exceeds the 10-DNS-lookup limit
+    description: >-
+      SPF evaluation allows at most 10 DNS-querying terms (include, a, mx, ptr, exists and redirect),
+      including nested includes. More than 10 causes a permerror at receivers.
+    severity: medium
+    weight: 8
+    confidence: high
+    needsHumanVerification: false
+    remediation: >-
+      Reduce nested includes, flatten static IP ranges where safe, or remove unused include and
+      redirect terms. Keep the count at or below 10.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(j)"
+      - framework: DORA
+        clause: "Art. 9(3)"
+      - framework: ISO_27001
+        clause: "A.8.20"
+
+  - id: M1-SPF-ALL-PASS
+    title: The SPF record ends with +all
+    description: +all authorises every server on the internet to send mail as the domain.
+    severity: high
+    weight: 12
+    confidence: high
+    needsHumanVerification: false
+    remediation: Replace +all with -all after confirming all legitimate senders are listed.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(j)"
+      - framework: DORA
+        clause: "Art. 9(3)"
+      - framework: ISO_27001
+        clause: "A.8.20"
+
+  - id: M1-SPF-ALL-NEUTRAL
+    title: The SPF record does not restrict unauthorised senders
+    description: The effective qualifier is ?all (or no all term and no redirect). Unlisted senders get a neutral result.
+    severity: medium
+    weight: 6
+    confidence: high
+    needsHumanVerification: false
+    remediation: End the SPF record with -all (or ~all during a transition) so unlisted senders fail or softfail.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(j)"
+      - framework: ISO_27001
+        clause: "A.8.20"
+
+  - id: M1-SPF-ALL-SOFTFAIL
+    title: The SPF record ends with ~all
+    description: ~all marks unlisted senders as softfail. Receivers may still accept or quarantine such mail.
+    severity: low
+    weight: 2
+    confidence: high
+    needsHumanVerification: false
+    remediation: Move from ~all to -all after you confirm that every legitimate sender is listed.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(j)"
+      - framework: ISO_27001
+        clause: "A.8.20"
+
+  - id: M1-DKIM-NOT-FOUND-COMMON
+    title: No DKIM key was found among common selectors
+    description: >-
+      The audit probed the common selectors default, google, selector1, selector2, k1, mail, s1 and s2.
+      No public key was found. The domain may use a different selector, so this is not proof that DKIM is absent.
+    severity: low
+    weight: 3
+    confidence: medium
+    needsHumanVerification: true
+    remediation: >-
+      Confirm which selectors your mail provider uses. If DKIM is not configured, enable it and publish
+      the public key. If another selector is in use, no action is needed beyond documenting it.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(j)"
+      - framework: ISO_27001
+        clause: "A.8.24"
+
+  - id: M1-DKIM-REVOKED
+    title: A DKIM record with an empty public key was found
+    description: A DKIM TXT record was found among the common selectors, but its p= tag is empty (key revoked or disabled).
+    severity: medium
+    weight: 5
+    confidence: high
+    needsHumanVerification: false
+    remediation: >-
+      If the selector is active, publish a valid public key. If it was retired, remove the DNS record
+      so it cannot be confused with an active selector.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(j)"
+      - framework: ISO_27001
+        clause: "A.8.24"
+
+  - id: M1-DKIM-INVALID
+    title: A DKIM record among common selectors is malformed
+    description: A DKIM TXT record was found, but it is missing a valid p= public key or has invalid tag syntax.
+    severity: medium
+    weight: 5
+    confidence: medium
+    needsHumanVerification: true
+    remediation: Check the DKIM record syntax with your mail provider and republish a valid key.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(j)"
+      - framework: ISO_27001
+        clause: "A.8.24"
+
+  - id: M1-DMARC-MISSING
+    title: No DMARC record was found
+    description: The domain publishes no DMARC TXT record at _dmarc.<domain>.
+    severity: high
+    weight: 14
+    confidence: high
+    needsHumanVerification: false
+    remediation: >-
+      Publish a DMARC record at _dmarc.<domain>. Start with p=none and rua reporting to monitor
+      legitimate senders, then move to p=quarantine and p=reject.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(j)"
+      - framework: DORA
+        clause: "Art. 9(3)"
+      - framework: GDPR
+        clause: "Art. 32(1)"
+      - framework: ISO_27001
+        clause: "A.8.20"
+
+  - id: M1-DMARC-MULTIPLE
+    title: More than one DMARC record was found
+    description: RFC 7489 permits only one DMARC record at _dmarc.<domain>. Multiple records make DMARC fail.
+    severity: medium
+    weight: 6
+    confidence: high
+    needsHumanVerification: false
+    remediation: Remove the duplicate DMARC records and keep one valid record.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(j)"
+      - framework: ISO_27001
+        clause: "A.8.20"
+
+  - id: M1-DMARC-INVALID
+    title: The DMARC record is invalid
+    description: The DMARC record is missing required tags, has unknown policy values or has invalid tag syntax.
+    severity: medium
+    weight: 8
+    confidence: high
+    needsHumanVerification: false
+    remediation: >-
+      Correct the listed errors. A valid record needs v=DMARC1, a policy p=none, p=quarantine or
+      p=reject, and a pct value between 0 and 100 if pct is present.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(j)"
+      - framework: ISO_27001
+        clause: "A.8.20"
+
+  - id: M1-DMARC-POLICY-NONE
+    title: DMARC policy is p=none
+    description: The DMARC record asks receivers to take no action on mail that fails authentication.
+    severity: medium
+    weight: 10
+    confidence: high
+    needsHumanVerification: false
+    remediation: >-
+      After you review DMARC aggregate reports and confirm legitimate senders, move the policy to
+      p=quarantine and then to p=reject.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(j)"
+      - framework: DORA
+        clause: "Art. 9(3)"
+      - framework: ISO_27001
+        clause: "A.8.20"
+
+  - id: M1-DMARC-POLICY-QUARANTINE
+    title: DMARC policy is p=quarantine, not p=reject
+    description: The domain asks receivers to quarantine failing mail. p=reject gives stronger protection against spoofing.
+    severity: low
+    weight: 3
+    confidence: high
+    needsHumanVerification: false
+    remediation: Move to p=reject once reports show that no legitimate mail fails DMARC.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(j)"
+      - framework: ISO_27001
+        clause: "A.8.20"
+
+  - id: M1-DMARC-PCT-PARTIAL
+    title: DMARC applies to less than 100 percent of failing mail
+    description: The pct tag is below 100, so a share of failing messages is not subject to the DMARC policy.
+    severity: low
+    weight: 3
+    confidence: high
+    needsHumanVerification: false
+    remediation: Raise pct to 100 after confirming that legitimate senders pass DMARC.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(j)"
+      - framework: ISO_27001
+        clause: "A.8.20"
+
+  - id: M1-DMARC-NO-RUA
+    title: DMARC aggregate reporting (rua) is not configured
+    description: The DMARC record has no rua tag, so the domain owner receives no aggregate reports about failing mail.
+    severity: low
+    weight: 2
+    confidence: high
+    needsHumanVerification: false
+    remediation: "Add a rua=mailto: address that you control to receive DMARC aggregate reports."
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(f)"
+      - framework: ISO_27001
+        clause: "A.8.20"
+
+  - id: M1-DMARC-SP-NONE
+    title: DMARC subdomain policy is sp=none
+    description: The record explicitly sets sp=none, so subdomains are not protected by the parent policy.
+    severity: medium
+    weight: 4
+    confidence: high
+    needsHumanVerification: false
+    remediation: Remove sp=none (the parent policy then applies) or set sp=quarantine or sp=reject.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(j)"
+      - framework: ISO_27001
+        clause: "A.8.20"
+
+  - id: M1-MTA-STS-MISSING
+    title: No MTA-STS policy was found
+    description: No usable MTA-STS policy was found at mta-sts.<domain>/.well-known/mta-sts.txt.
+    severity: low
+    weight: 3
+    confidence: high
+    needsHumanVerification: false
+    remediation: >-
+      Publish an MTA-STS policy (start with mode: testing) at https://mta-sts.<domain>/.well-known/mta-sts.txt
+      and a matching TXT record at _mta-sts.<domain>. Then move to mode: enforce.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(j)"
+      - framework: ISO_27001
+        clause: "A.8.24"
+
+  - id: M1-MTA-STS-INVALID
+    title: The MTA-STS deployment is incomplete or invalid
+    description: >-
+      The HTTPS policy is invalid, the DNS TXT record is missing or invalid, or only one of the two
+      required parts of MTA-STS is present.
+    severity: medium
+    weight: 4
+    confidence: high
+    needsHumanVerification: false
+    remediation: >-
+      Publish both parts of MTA-STS: a valid policy at https://mta-sts.<domain>/.well-known/mta-sts.txt
+      and a valid TXT record at _mta-sts.<domain> with v=STSv1 and a matching id.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(j)"
+      - framework: ISO_27001
+        clause: "A.8.24"
+
+  - id: M1-MTA-STS-TESTING
+    title: MTA-STS is in testing mode
+    description: The policy mode is testing. Receivers report TLS failures but still deliver mail without enforcing TLS.
+    severity: low
+    weight: 2
+    confidence: high
+    needsHumanVerification: false
+    remediation: After you confirm that all MX hosts present valid certificates, change mode to enforce.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(j)"
+      - framework: ISO_27001
+        clause: "A.8.24"
+
+  - id: M1-MTA-STS-MODE-NONE
+    title: MTA-STS policy mode is none
+    description: The policy exists but mode is none, so it provides no protection.
+    severity: low
+    weight: 2
+    confidence: high
+    needsHumanVerification: false
+    remediation: Change mode to testing, then to enforce, when certificates on all listed MX hosts are valid.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(j)"
+      - framework: ISO_27001
+        clause: "A.8.24"
+
+  - id: M1-TLS-RPT-MISSING
+    title: No TLS-RPT record was found
+    description: The domain publishes no SMTP TLS Reporting record at _smtp._tls.<domain>.
+    severity: low
+    weight: 2
+    confidence: high
+    needsHumanVerification: false
+    remediation: >-
+      Publish a TXT record at _smtp._tls.<domain> such as "v=TLSRPTv1; rua=mailto:tlsrpt@<domain>"
+      to receive reports about TLS delivery failures.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(f)"
+      - framework: ISO_27001
+        clause: "A.8.24"
+
+  - id: M1-TLS-RPT-INVALID
+    title: The TLS-RPT record is invalid
+    description: The TLS-RPT record is missing a valid rua reporting destination.
+    severity: low
+    weight: 2
+    confidence: medium
+    needsHumanVerification: true
+    remediation: "Correct the record so it contains v=TLSRPTv1 and at least one valid mailto: or https: URI in rua."
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(f)"
+      - framework: ISO_27001
+        clause: "A.8.24"
+
+  - id: M1-DNSSEC-MISSING
+    title: DNSSEC is not configured
+    description: No DS or DNSKEY records were observed for the domain, so DNS answers are not protected by DNSSEC.
+    severity: low
+    weight: 3
+    confidence: high
+    needsHumanVerification: false
+    remediation: Enable DNSSEC signing at your DNS provider and publish the DS record at your registrar.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(h)"
+      - framework: ISO_27001
+        clause: "A.8.24"
+
+  - id: M1-DNSSEC-INVALID
+    title: DNSSEC records exist but the chain did not validate
+    description: DS records exist, but the DNSKEY or authenticated-data check did not confirm a valid chain of trust.
+    severity: high
+    weight: 8
+    confidence: medium
+    needsHumanVerification: true
+    remediation: >-
+      Check DS and DNSKEY records with a DNSSEC validation tool. Remove stale DS records or repair
+      the zone signing configuration so validating resolvers can build the chain of trust.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(h)"
+      - framework: ISO_27001
+        clause: "A.8.24"
+
+  - id: M1-DNSSEC-UNSIGNED-DELEGATION
+    title: DNSKEY records exist without a DS record
+    description: The zone publishes DNSKEY records, but no DS record was observed. The zone is not linked to the parent trust anchor.
+    severity: low
+    weight: 2
+    confidence: medium
+    needsHumanVerification: true
+    remediation: Publish the DS record at the registrar, or remove unused DNSKEY records if DNSSEC is not intended.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(h)"
+      - framework: ISO_27001
+        clause: "A.8.24"
+
+  - id: M1-CAA-MISSING
+    title: No CAA record was found
+    description: The domain publishes no Certification Authority Authorization record to restrict which CAs may issue certificates.
+    severity: low
+    weight: 2
+    confidence: high
+    needsHumanVerification: false
+    remediation: >-
+      Publish a CAA record such as "0 issue \"letsencrypt.org\"" listing only the CAs you use, and
+      add an iodef reporting address.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(h)"
+      - framework: ISO_27001
+        clause: "A.8.24"
+
+  - id: M1-NS-MISSING
+    title: No authoritative name servers were found
+    description: The domain did not return NS records. The zone may be inactive or misconfigured.
+    severity: high
+    weight: 8
+    confidence: high
+    needsHumanVerification: false
+    remediation: Check the delegation at the registrar and confirm that the zone is active on its name servers.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(i)"
+      - framework: ISO_27001
+        clause: "A.8.21"
+
+  - id: M1-NS-SINGLE
+    title: The domain has fewer than two name servers
+    description: The domain returned only one name server. A single name server is a single point of failure.
+    severity: medium
+    weight: 5
+    confidence: high
+    needsHumanVerification: false
+    remediation: Use at least two authoritative name servers on separate networks and list both at the registrar.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(i)"
+      - framework: DORA
+        clause: "Art. 9(2)"
+      - framework: ISO_27001
+        clause: "A.8.21"
+
+  - id: M1-NS-DANGLING
+    title: A name server host name does not resolve
+    description: One or more NS host names returned no A or AAAA records. Clients may fail to reach the zone.
+    severity: high
+    weight: 8
+    confidence: high
+    needsHumanVerification: false
+    remediation: >-
+      Correct the NS host names at the registrar and in the zone, or remove the stale name server
+      entries and rename any unused host records.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(i)"
+      - framework: ISO_27001
+        clause: "A.8.21"
+
+  - id: M1-MX-MISSING
+    title: No MX records were found
+    description: >-
+      The domain publishes no MX records, so it does not advertise a mail destination. If the domain
+      is not used for email, this may be intended.
+    severity: low
+    weight: 2
+    confidence: high
+    needsHumanVerification: true
+    remediation: If the domain should receive mail, add MX records. If it should not, document that decision.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(j)"
+      - framework: ISO_27001
+        clause: "A.8.20"
+
+  - id: M1-MX-CNAME
+    title: An MX host is a CNAME alias
+    description: RFC 2181 does not allow MX records to point to a CNAME. Some senders may fail to deliver mail.
+    severity: medium
+    weight: 5
+    confidence: high
+    needsHumanVerification: false
+    remediation: Point the MX record directly at the canonical host name instead of an alias.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(j)"
+      - framework: ISO_27001
+        clause: "A.8.20"
+
+  - id: M1-MX-DANGLING
+    title: An MX host does not resolve
+    description: One or more MX host names returned no A or AAAA records. Mail to the domain may bounce.
+    severity: high
+    weight: 8
+    confidence: high
+    needsHumanVerification: false
+    remediation: Correct or remove the MX record, and release any unused host name that it references.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(j)"
+      - framework: DORA
+        clause: "Art. 9(3)"
+      - framework: ISO_27001
+        clause: "A.8.20"
+
+  - id: M1-MX-STARTTLS-MISSING
+    title: An MX host does not offer SMTP STARTTLS
+    description: The MX host accepted an SMTP connection but did not advertise STARTTLS in its EHLO response.
+    severity: medium
+    weight: 5
+    confidence: high
+    needsHumanVerification: false
+    remediation: Enable STARTTLS on the MX host with a valid certificate for the MX host name.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(j)"
+      - framework: GDPR
+        clause: "Art. 32(1)"
+      - framework: ISO_27001
+        clause: "A.8.24"
+
+  - id: M1-MX-TLS-INVALID
+    title: An MX host presents an invalid TLS certificate
+    description: During STARTTLS, the MX host presented a certificate that is expired, not trusted or not valid for the MX host name.
+    severity: high
+    weight: 10
+    confidence: high
+    needsHumanVerification: false
+    remediation: >-
+      Install a trusted certificate whose subject alternative names include the MX host name. Confirm
+      that the full chain is sent and that the certificate is current.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(j)"
+      - framework: DORA
+        clause: "Art. 9(3)"
+      - framework: GDPR
+        clause: "Art. 32(1)"
+      - framework: ISO_27001
+        clause: "A.8.24"
+
+  - id: M1-MX-TLS-EXPIRING
+    title: An MX host certificate expires within 14 days
+    description: The certificate presented during STARTTLS is valid now but expires within 14 days.
+    severity: low
+    weight: 3
+    confidence: high
+    needsHumanVerification: false
+    remediation: Renew the certificate and automate renewal so the MX host keeps a valid certificate.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(h)"
+      - framework: ISO_27001
+        clause: "A.8.24"
+
+  - id: M1-SUBDOMAIN-TAKEOVER
+    title: Potential subdomain takeover
+    description: >-
+      A host name has a CNAME to a third-party service, and the service answered with a fingerprint
+      that usually means the resource is unclaimed. This is a potential takeover, not a confirmed one.
+    severity: high
+    weight: 16
+    confidence: medium
+    needsHumanVerification: true
+    remediation: >-
+      Do not register the resource yourself. Remove the dangling CNAME or claim the resource in the
+      provider's own console, then confirm that no third party controls it. Check logs for prior abuse.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(i)"
+      - framework: DORA
+        clause: "Art. 28(1)"
+      - framework: ISO_27001
+        clause: "A.5.23"
+
+  - id: M1-DANGLING-CNAME
+    title: A CNAME points to a target that does not resolve
+    description: A host name has a CNAME whose final target currently has no A or AAAA records.
+    severity: medium
+    weight: 6
+    confidence: medium
+    needsHumanVerification: true
+    remediation: >-
+      Remove the unused CNAME, or recreate the target resource in the provider's console after you
+      confirm that you control it. Review whether someone else could claim the target.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(i)"
+      - framework: DORA
+        clause: "Art. 28(1)"
+      - framework: ISO_27001
+        clause: "A.5.23"
+
+  - id: M1-DOMAIN-EXPIRING-SOON
+    title: The domain registration expires within 30 days or has expired
+    description: RDAP registration data shows an expiration date within 30 days of the observation time.
+    severity: high
+    weight: 10
+    confidence: high
+    needsHumanVerification: false
+    remediation: Renew the domain now, enable automatic renewal and registrar transfer lock, and verify the billing contact.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(i)"
+      - framework: DORA
+        clause: "Art. 9(2)"
+      - framework: ISO_27001
+        clause: "A.5.23"
+
+  - id: M1-DOMAIN-EXPIRING-90
+    title: The domain registration expires within 90 days
+    description: RDAP registration data shows an expiration date within 90 days of the observation time.
+    severity: medium
+    weight: 4
+    confidence: high
+    needsHumanVerification: false
+    remediation: Renew the domain before it nears expiry and enable automatic renewal.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(i)"
+      - framework: ISO_27001
+        clause: "A.5.23"
+
+  - id: M1-DOMAIN-NOT-LOCKED
+    title: The domain has no transfer lock
+    description: RDAP status values did not include a transfer prohibition (for example clientTransferProhibited).
+    severity: medium
+    weight: 5
+    confidence: high
+    needsHumanVerification: false
+    remediation: Ask the registrar to enable registrar and registry transfer locks, and keep the registrar account secure.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(i)"
+      - framework: ISO_27001
+        clause: "A.5.23"
+
+  - id: M1-WILDCARD-DNS
+    title: The domain resolves wildcard DNS names
+    description: A random, non-existent label below the domain resolved to an address or alias. This is sometimes intended.
+    severity: low
+    weight: 1
+    confidence: high
+    needsHumanVerification: true
+    remediation: >-
+      Confirm that wildcard DNS is intended. Wildcard records can hide dangling references and make
+      subdomain inventory less reliable. Remove the wildcard if it is not needed.
+    references:
+      - framework: NIS2
+        clause: "Art. 21(2)(i)"
+      - framework: ISO_27001
+        clause: "A.8.21"

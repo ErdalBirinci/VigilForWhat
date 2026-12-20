@@ -1,0 +1,38 @@
+{
+  "name": "vigilforwhat",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Passive, outside-in company audits with tamper-evident evidence ledgers.",
+  "packageManager": "pnpm@9.15.4",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @vigil/api --filter @vigil/web dev",
+    "dev:api": "pnpm --filter @vigil/api dev",
+    "dev:web": "pnpm --filter @vigil/web dev",
+    "build": "pnpm legal:check && pnpm --filter @vigil/web build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "lint": "eslint .",
+    "secret-scan": "node scripts/secret-scan.mjs",
+    "legal:check": "pnpm --filter @vigil/legal check",
+    "check": "pnpm legal:check && pnpm secret-scan && pnpm lint && pnpm typecheck && pnpm test",
+    "audit": "pnpm audit --audit-level high",
+    "sbom": "node scripts/sbom.mjs sbom.json"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.36.0",
+    "eslint": "^9.36.0",
+    "globals": "^16.4.0",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.2",
+    "typescript-eslint": "^8.44.1",
+    "yaml": "^2.8.1"
+  },
+  "pnpm": {
+    "overrides": {
+      "postcss": "^8.5.35"
+    }
+  }
+}

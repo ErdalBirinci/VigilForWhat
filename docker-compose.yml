@@ -1,0 +1,173 @@
+# Local full-stack development stack: PostgreSQL, Redis, MinIO (S3), API, BullMQ worker and web.
+# Values come from .env when present (Compose reads .env automatically) or use local defaults below.
+# These defaults are for local development only. Change all passwords and placeholder contacts before any deployment.
+
+name: vigilforwhat
+
+x-backend-env: &backend-env
+  NODE_ENV: production
+  HOST: 0.0.0.0
+  PORT: "3001"
+  WEB_ORIGIN: "${WEB_ORIGIN:-http://127.0.0.1:3000}"
+  PUBLIC_WEB_URL: "${PUBLIC_WEB_URL:-http://127.0.0.1:3000}"
+  CONTACT_URL: "${CONTACT_URL:-https://vigilforwhat.example/contact}"
+  ABUSE_EMAIL: "${ABUSE_EMAIL:-abuse@vigilforwhat.example}"
+  STORE_DRIVER: postgres
+  DATABASE_URL: "postgres://vigil:${POSTGRES_PASSWORD:-vigil_local_dev_password}@postgres:5432/vigilforwhat"
+  QUEUE_DRIVER: bullmq
+  REDIS_URL: "redis://redis:6379"
+  ARTIFACT_DRIVER: s3
+  S3_BUCKET: "vigilforwhat-artifacts"
+  S3_REGION: "eu-central-1"
+  S3_ENDPOINT: "http://minio:9000"
+  S3_ACCESS_KEY_ID: "${MINIO_ROOT_USER:-vigilminio}"
+  S3_SECRET_ACCESS_KEY: "${MINIO_ROOT_PASSWORD:-vigilminio_local_dev_password}"
+  S3_FORCE_PATH_STYLE: "true"
+  ENABLE_SMTP_PROBE: "true"
+  ADMIN_OVERRIDE_TOKEN: "${ADMIN_OVERRIDE_TOKEN:-}"
+  CREDIT_TOKEN_SECRET: "${CREDIT_TOKEN_SECRET:-local-dev-only-change-me}"
+  STRIPE_SECRET_KEY: "${STRIPE_SECRET_KEY:-}"
+  STRIPE_WEBHOOK_SECRET: "${STRIPE_WEBHOOK_SECRET:-}"
+  STRIPE_AUTOMATIC_TAX: "${STRIPE_AUTOMATIC_TAX:-false}"
+  STRIPE_INVOICE_CREATION: "${STRIPE_INVOICE_CREATION:-true}"
+  RESEND_API_KEY: "${RESEND_API_KEY:-}"
+  EMAIL_FROM: "${EMAIL_FROM:-VigilForWhat <no-reply@vigilforwhat.example>}"
+  TURNSTILE_SITE_KEY: "${TURNSTILE_SITE_KEY:-}"
+  TURNSTILE_SECRET_KEY: "${TURNSTILE_SECRET_KEY:-}"
+  LEGAL_OPERATOR_NAME: "${LEGAL_OPERATOR_NAME:-}"
+  LEGAL_OPERATOR_LEGAL_FORM: "${LEGAL_OPERATOR_LEGAL_FORM:-}"
+  LEGAL_OPERATOR_ADDRESS: "${LEGAL_OPERATOR_ADDRESS:-}"
+  LEGAL_OPERATOR_EMAIL: "${LEGAL_OPERATOR_EMAIL:-}"
+  LEGAL_OPERATOR_PRIVACY_EMAIL: "${LEGAL_OPERATOR_PRIVACY_EMAIL:-}"
+  LEGAL_OPERATOR_SECURITY_EMAIL: "${LEGAL_OPERATOR_SECURITY_EMAIL:-}"
+  LEGAL_OPERATOR_ABUSE_EMAIL: "${LEGAL_OPERATOR_ABUSE_EMAIL:-}"
+  LEGAL_OPERATOR_REPRESENTATIVE: "${LEGAL_OPERATOR_REPRESENTATIVE:-}"
+  LEGAL_OPERATOR_JURISDICTION: "${LEGAL_OPERATOR_JURISDICTION:-}"
+  LEGAL_OPERATOR_WEBSITE: "${LEGAL_OPERATOR_WEBSITE:-}"
+  TRUST_PROXY: "false"
+  LOG_LEVEL: "info"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: vigil
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-vigil_local_dev_password}"
+      POSTGRES_DB: vigilforwhat
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vigil -d vigilforwhat"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  minio:
+    image: minio/minio:latest
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: "${MINIO_ROOT_USER:-vigilminio}"
+      MINIO_ROOT_PASSWORD: "${MINIO_ROOT_PASSWORD:-vigilminio_local_dev_password}"
+    volumes:
+      - minio-data:/data
+    ports:
+      - "127.0.0.1:9001:9001"
+
+  minio-init:
+    image: minio/mc:latest
+    depends_on:
+      - minio
+    environment:
+      MINIO_ROOT_USER: "${MINIO_ROOT_USER:-vigilminio}"
+      MINIO_ROOT_PASSWORD: "${MINIO_ROOT_PASSWORD:-vigilminio_local_dev_password}"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        until mc alias set local http://minio:9000 "$${MINIO_ROOT_USER}" "$${MINIO_ROOT_PASSWORD}"; do sleep 1; done
+        mc mb --ignore-existing local/vigilforwhat-artifacts
+    restart: "no"
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    environment: *backend-env
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:3001:3001"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3001/healthz').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    command: ["pnpm", "--filter", "@vigil/api", "worker"]
+    environment: *backend-env
+    depends_on:
+      api:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+      args:
+        API_INTERNAL_URL: "http://api:3001"
+    environment:
+      NODE_ENV: production
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3000:3000"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+
+volumes:
+  postgres-data:
+  redis-data:
+  minio-data:

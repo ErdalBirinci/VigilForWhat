@@ -1,0 +1,517 @@
+{
+  "shell": {
+    "eyebrow": "Hukuk ve uyum",
+    "allPages": "Tüm hukuki sayfalar",
+    "effective": "Yürürlük tarihi: {date}",
+    "version": "Sürüm {version}",
+    "home": "Ana sayfa",
+    "optOut": "Vazgeçme ve kötüye kullanım",
+    "billing": "Krediler ve faturalama",
+    "switchLabel": "Dil",
+    "switchTo": "English",
+    "toc": "Bu sayfada",
+    "backToTop": "Başa dön",
+    "footerNote": "Tek hukuki kaynaktan üretildi. Sürüm {version}.",
+    "currentPage": "Geçerli sayfa",
+    "skipToContent": "Ana içeriğe geç"
+  },
+  "index": {
+    "title": "Hukuk ve uyum",
+    "lead": "VigilForWhat'ın verileri nasıl işlediği, hizmeti hangi sağlayıcıların desteklediği, kredi paketlerinin fiyatı ve pasif denetim kurallarının alan sahiplerini nasıl koruduğu.",
+    "open": "Sayfayı aç"
+  },
+  "links": {
+    "odr": {
+      "label": "AB Çevrimiçi Uyuşmazlık Çözümü platformu",
+      "url": "https://ec.europa.eu/consumers/odr"
+    }
+  },
+  "tables": {
+    "field": "Öğe",
+    "value": "Ayrıntı",
+    "operator": {
+      "name": "İşletmeci",
+      "legalForm": "Hukuki yapı",
+      "address": "Adres",
+      "email": "Hukuki e-posta",
+      "privacyEmail": "Gizlilik e-postası",
+      "securityEmail": "Güvenlik e-postası",
+      "abuseEmail": "Kötüye kullanım e-postası",
+      "representative": "Temsilci",
+      "jurisdiction": "Yargı yeri",
+      "website": "Web sitesi"
+    },
+    "processor": {
+      "id": "İşleyici",
+      "role": "Rol",
+      "location": "Konum",
+      "safeguard": "Güvence",
+      "data": "Veri kategorileri"
+    },
+    "retention": {
+      "id": "Kayıt",
+      "period": "Saklama süresi",
+      "basis": "Dayanak"
+    },
+    "cookies": {
+      "id": "Çerez",
+      "purpose": "Amaç",
+      "duration": "Süre",
+      "type": "Tür",
+      "party": "Taraf"
+    },
+    "packs": {
+      "id": "Paket",
+      "credits": "Kredi",
+      "price": "Fiyat"
+    },
+    "accessibility": {
+      "target": "Hedef standart",
+      "status": "Durum"
+    }
+  },
+  "processors": {
+    "stripe": {
+      "role": "Ödemeler, Checkout, faturalar ve vergi işlemleri",
+      "location": "AB/AEA ve Amerika Birleşik Devletleri",
+      "safeguard": "Yürürlükte olduğu hâllerde AB Standart Sözleşme Maddeleri ve/veya AB-ABD Veri Gizliliği Çerçevesi",
+      "data": "Satın alma kayıtları, fatura bilgileri, ödeme durumu ve fatura e-postası"
+    },
+    "resend": {
+      "role": "İşlemsel e-posta teslimi",
+      "location": "Amerika Birleşik Devletleri",
+      "safeguard": "Yürürlükte olduğu hâllerde AB Standart Sözleşme Maddeleri ve/veya AB-ABD Veri Gizliliği Çerçevesi",
+      "data": "Alıcı e-posta adresi ve mesaj içeriği (rapor bağlantıları ve kredi onayları)"
+    },
+    "cloudflare": {
+      "role": "Ücretsiz mini tarama için CAPTCHA güvenlik kontrolü",
+      "location": "AB/AEA ve Amerika Birleşik Devletleri",
+      "safeguard": "Yürürlükte olduğu hâllerde AB Standart Sözleşme Maddeleri ve/veya AB-ABD Veri Gizliliği Çerçevesi",
+      "data": "Güvenlik kontrolünde kullanılan tarayıcı sinyalleri ve IP adresi"
+    },
+    "hosting": {
+      "role": "Uygulama barındırma, depolama ve yedekler",
+      "location": "Avrupa Birliği",
+      "safeguard": "AB/AEA içinde işleme",
+      "data": "Denetim kayıtları, kanıt dosyaları ve teknik günlükler"
+    }
+  },
+  "retention": {
+    "period": {
+      "months": "{count} ay",
+      "years": "{count} yıl",
+      "days": "{count} gün"
+    },
+    "audit_records": {
+      "name": "Denetim kayıtları, bulgular, rapor çıktıları ve kanıt kimlikleri",
+      "basis": "Sözleşmenin ifası ve pasif denetimin kanıtı"
+    },
+    "billing_records": {
+      "name": "Kredi satın alımları, faturalar, kredi defteri ve vergi kayıtları",
+      "basis": "Yasal defter tutma ve vergi saklama yükümlülüğü"
+    },
+    "email_delivery": {
+      "name": "E-posta teslim kayıtları (günlüklerde mesaj gövdesi yok)",
+      "basis": "Teslim sorunlarının giderilmesi ve kötüye kullanımın önlenmesi"
+    },
+    "suppression_list": {
+      "name": "Alan sahipleri için vazgeçme ve engelleme listesi",
+      "basis": "Alan sahibinin itirazına saygı; her güncellemede yeniden hesaplanır"
+    },
+    "abuse_reports": {
+      "name": "Kötüye kullanım bildirimleri ve ilgili yazışmalar",
+      "basis": "Kötüye kullanım bildirimlerinin işlenmesi ve hukuki taleplerin savunulması"
+    },
+    "technical_logs": {
+      "name": "Teknik güvenlik günlükleri",
+      "basis": "Hizmet güvenliği, hız sınırlama ve sorun giderme"
+    }
+  },
+  "cookies": {
+    "types": {
+      "strictly_necessary": "Kesinlikle gerekli",
+      "analytics": "Analitik",
+      "marketing": "Pazarlama"
+    },
+    "parties": {
+      "first_party": "Birinci taraf",
+      "third_party": "Üçüncü taraf"
+    },
+    "vfw_lang": {
+      "purpose": "Sayfaların seçtiğiniz dilde kalması için arayüz dilinizi (İngilizce veya Türkçe) saklar"
+    }
+  },
+  "packs": {
+    "single": "Tek kredi",
+    "pack5": "5 kredilik paket",
+    "pack10": "10 kredilik paket"
+  },
+  "accessibilityStatus": {
+    "fully_compliant": "Tam uyumlu",
+    "partially_compliant": "Kısmen uyumlu",
+    "not_compliant": "Uyumlu değil"
+  },
+  "pricing": {
+    "note": "Tüm fiyatlar {currency} cinsindendir. Yürürlükteki KDV ve vergiler, yapılandırıldığı yerde Checkout sırasında hesaplanır ve gösterilir. Bir kredi, tamamlanmış bir mini taramanın tam PDF raporunu ve dışa aktarımlarını açar."
+  },
+  "pages": {
+    "privacy": {
+      "title": "Gizlilik bildirimi",
+      "summary": "Pasif denetimler, mini taramalar, krediler ve e-posta için hangi kişisel verileri işlediğimiz, neden işlediğimiz, kimlerin bize yardım ettiği ve verileri ne kadar sakladığımız.",
+      "intro": "Bu bildirim, VigilForWhat'ı kullandığınızda {operatorName} tarafından pasif denetimler, ücretsiz mini tarama, kredi satın alımları ve e-posta bildirimleri dâhil kişisel verilerin nasıl işlendiğini açıklar.",
+      "sections": {
+        "controller": {
+          "heading": "Veri sorumlusu",
+          "body": [
+            "Veri sorumlusu {operatorName}, {address} adresindedir. Bize {operatorEmail} adresinden ulaşabilirsiniz.",
+            "Gizlilik talepleri için {privacyEmail}. Güvenlik bildirimleri için {securityEmail}. Kötüye kullanım bildirimleri ve vazgeçme talepleri için {abuseEmail}."
+          ]
+        },
+        "data": {
+          "heading": "İşlediğimiz veriler",
+          "body": [
+            "Pasif denetim için gereken alan adlarını ve herkese açık DNS ve HTTPS üst verilerini işleriz. Mini taramalarda ayrıca rapor kilitliyken talep sahibinin sahiplik onayını, doğrulama sonucunu, puanı ve en fazla üç bulguyu saklarız.",
+            "Kredi satın aldığınızda e-posta adresinizi, satın alma durumunu, kredi defteri kayıtlarını ve Stripe kimliklerini saklarız. Tam kart verilerini hiçbir zaman almayız veya saklamayız. Kullanıcı hesabı oluşturmayız ve reklam izleyicisi çalıştırmayız."
+          ]
+        },
+        "purposes": {
+          "heading": "Amaçlar ve hukuki dayanaklar",
+          "body": [
+            "Verileri istenen denetimi veya mini taramayı yapmak, raporları ve onayları iletmek, kredileri ve faturaları yönetmek, kötüye kullanımı önlemek ve yasal yükümlülükleri yerine getirmek için işleriz.",
+            "Hukuki dayanaklar sözleşmenin ifası, hizmeti güvenceye alma ve kötüye kullanımı önlemedeki meşru menfaat ve fatura kayıtları için yasal yükümlülüklerdir. Bir özellik rıza gerektiriyorsa ayrıca sorar."
+          ]
+        },
+        "processors": {
+          "heading": "Alıcılar ve işleyiciler",
+          "body": [
+            "Aşağıda listelenen işleyicileri kullanırız. Talimatlarımıza göre ve yalnızca belirtilen amaç için hareket ederler. Barındırma hizmetimiz AB içinde çalışır."
+          ]
+        },
+        "transfers": {
+          "heading": "Uluslararası aktarımlar",
+          "body": [
+            "Stripe ve Resend verileri Amerika Birleşik Devletleri'nde işleyebilir. Aktarımlar, yürürlükte olduğu hâllerde AB Standart Sözleşme Maddelerine ve/veya AB-ABD Veri Gizliliği Çerçevesine dayanır. Cloudflare Turnstile yalnızca canlı CAPTCHA kontrolü etkinleştirildiğinde kullanılır."
+          ]
+        },
+        "retention": {
+          "heading": "Saklama",
+          "body": [
+            "Verileri yalnızca aşağıdaki tabloda belirtilen amaçlar için gerektiği sürece saklarız. Bir alan sahibi vazgeçtiğinde, alan adını yeniden taramamak için engelleme kaydı kalır."
+          ]
+        },
+        "cookies": {
+          "heading": "Çerezler",
+          "body": [
+            "Yalnızca aşağıda listelenen kesinlikle gerekli çerezleri koyarız. Analitik, reklam veya siteler arası izleme kullanmayız."
+          ]
+        },
+        "rights": {
+          "heading": "Haklarınız",
+          "body": ["Bulunduğunuz yere bağlı olarak GDPR kapsamında aşağıdaki haklara sahipsiniz:"],
+          "items": [
+            "Hakkınızda tuttuğumuz kişisel verilere erişim.",
+            "Yanlış verilerin düzeltilmesi.",
+            "Hukuki dayanak kalmadığında verilerin silinmesi.",
+            "Talep incelenirken işlemenin kısıtlanması.",
+            "Yapılandırılmış, makine tarafından okunabilir biçimde veri taşınabilirliği.",
+            "Meşru menfaate dayalı işlemeye itiraz.",
+            "Rızanın geleceğe etkili olacak şekilde geri alınması.",
+            "Yaşadığınız veya çalıştığınız yerdeki denetim makamına şikâyet."
+          ],
+          "after": ["Bir hakkı kullanmak için {privacyEmail} adresine e-posta gönderin. Yasal süre içinde yanıt veririz."]
+        },
+        "security": {
+          "heading": "Güvenlik ve veri azaltma",
+          "body": [
+            "Denetimler pasiftir: istismar, kaba kuvvet, bulanıklaştırma, oturum açma, form gönderme, kimlik bilgisi tahmini, zararlı yük gönderme veya port taraması yapmayız. Saklanan veriyi en aza indirir, hassas belirteçleri gizler, sırları ortam değişkenlerinde tutar ve hız sınırları ile SSRF korumaları uygularız.",
+            "Hiçbir çevrimiçi hizmet tamamen güvenli değildir. Kişisel veri ihlallerinde, yasaların gerektirdiği durumlarda etkilenen kişilere ve makamlara bilgi veririz."
+          ]
+        },
+        "changes": {
+          "heading": "Değişiklikler ve iletişim",
+          "body": [
+            "Bu bildirimi güncelleyebiliriz. Sürüm, yürürlük tarihi ve değişiklik geçmişi bu sayfada gösterilir. Sorular: {privacyEmail}."
+          ]
+        }
+      }
+    },
+    "cookies": {
+      "title": "Çerez bildirimi",
+      "summary": "VigilForWhat'ın hangi çerezleri koyduğu, dil çerezini neden kesinlikle gerekli olduğu ve çerezleri tarayıcınızda nasıl kontrol edebileceğiniz.",
+      "intro": "Bu çerez bildirimi, VigilForWhat'ın çerezleri ve benzer teknolojileri nasıl kullandığını açıklar.",
+      "sections": {
+        "what": {
+          "heading": "Kullandıklarımız",
+          "body": [
+            "Dil seçiminizi hatırlamak için birinci taraf bir çerez kullanırız. Analitik, reklam veya siteler arası izleme çerezleri kullanmayız."
+          ]
+        },
+        "current": {
+          "heading": "Koyduğumuz çerezler",
+          "body": ["Aşağıdaki tablo koyduğumuz her çerezi listeler. Her kayıt uygulamanın kullandığı aynı kaynaktan üretilir."]
+        },
+        "preference": {
+          "heading": "Neden rıza bandı yok",
+          "body": [
+            "Dil çerezi seçiminizi hatırlamak için kesinlikle gereklidir; bu nedenle rıza bandı göstermeyiz. Dili her sayfadaki dil değiştiriciyle değiştirebilirsiniz."
+          ]
+        },
+        "control": {
+          "heading": "Kontrolünüz",
+          "body": [
+            "Çoğu tarayıcı çerezleri görüntülemenize, silmenize ve engellemenize izin verir. Dil çerezini engellerseniz site dil başlığına veya İngilizceye geri döner. Doğrulama bağlantıları ve raporlar çalışmaya devam eder."
+          ]
+        },
+        "changes": {
+          "heading": "Değişiklikler",
+          "body": ["Çerezler değiştiğinde bu bildirimi güncelleriz. Geçerli sürüm ve yürürlük tarihi sayfanın üstünde görünür."]
+        }
+      }
+    },
+    "imprint": {
+      "title": "Künye",
+      "summary": "VigilForWhat için sağlayıcı bilgileri, iletişim adresleri, içerik sorumluluğu ve uyuşmazlık bilgileri.",
+      "intro": "Yürürlükteki hukuka göre VigilForWhat sağlayıcısı hakkında bilgiler.",
+      "sections": {
+        "provider": {
+          "heading": "Sağlayıcı",
+          "body": ["VigilForWhat aşağıdaki sağlayıcı tarafından işletilir. Yer tutucu bilgiler lansmandan önce ortam değişkenleriyle değiştirilir."]
+        },
+        "contact": {
+          "heading": "İletişim",
+          "body": ["E-posta: {operatorEmail}. Güvenlik: {securityEmail}. Gizlilik: {privacyEmail}. Kötüye kullanım ve vazgeçme: {abuseEmail}."]
+        },
+        "content": {
+          "heading": "İçerik sorumluluğu",
+          "body": [
+            "Bu hizmetin içeriğini dikkatle hazırlarız; ancak denetim bulguları otomatik ve insan incelemesi işaretleri taşıyan gözlemlerdir; güvenlik garantisi veya hukuki tavsiye değildir."
+          ]
+        },
+        "dispute": {
+          "heading": "Tüketici uyuşmazlıklarının çözümü",
+          "body": [
+            "Tüketiciler çevrimiçi satın alımlara ilişkin uyuşmazlıklarda AB Çevrimiçi Uyuşmazlık Çözümü platformunu kullanabilir. Tüketici hakem heyeti önünde alternatif uyuşmazlık çözümüne katılmak zorunda değiliz."
+          ]
+        },
+        "liability": {
+          "heading": "Sorumluluk",
+          "body": [
+            "Sorumluluk kullanım şartlarına ve emredici hukuka göre belirlenir. Bu künyedeki hiçbir ifade kanunla sınırlanamayan hakları sınırlamaz."
+          ]
+        },
+        "changes": {
+          "heading": "Değişiklikler",
+          "body": ["Sağlayıcı bilgileri değiştiğinde burada güncellenir. Geçerli bilgiler: sürüm {version}."]
+        }
+      }
+    },
+    "terms": {
+      "title": "Kullanım şartları",
+      "summary": "Pasif denetimler, mini taramalar ve kredi paketleri için sözleşme, cayma onayı, kabul edilebilir kullanım ve sorumluluk.",
+      "intro": "Bu şartlar, pasif denetimler, ücretsiz mini tarama, kredi paketleri ve üretilen raporlar dâhil VigilForWhat'ın kullanımını düzenler.",
+      "sections": {
+        "scope": {
+          "heading": "Hizmetin kapsamı",
+          "body": [
+            "VigilForWhat dışarıdan içeriye bakan pasif güvenlik gözlemleri ve hijyen kontrolleri sunar. Sızma testi yapmaz ve bir sistemin güvenli veya uyumlu olduğunu garanti etmez.",
+            "Ücretsiz mini tarama yalnızca alan adı sahibine veya yetkili temsilcisine açıktır. Faz 1 M1 denetimleri ücretsiz kalır; kredi paketleri yalnızca bir mini taramanın tam raporunu ve dışa aktarımlarını açar."
+          ]
+        },
+        "contract": {
+          "heading": "Sözleşmenin kurulması",
+          "body": [
+            "Kredi sözleşmesi Stripe ödemeyi onayladığında ve kredileri bakiyenize eklediğimizde kurulur. Checkout, ödemeden önce fiyatı, para birimini, yapılandırıldığı yerde vergileri ve cayma onayını gösterir.",
+            "Denetim veya mini tarama sözleşmesi, mini taramalar için geçerli sahiplik onayıyla bir talep gönderdiğinizde ve talebi kabul ettiğimizde başlar. Kabul edilebilir kullanım politikasını veya teknik sınırları ihlal eden talepleri reddedebiliriz."
+          ]
+        },
+        "prices": {
+          "heading": "Kredi paketleri ve fiyatlar",
+          "body": ["Geçerli kredi paketleri aşağıda listelenmiştir. Aynı fiyatlar faturalama sayfasında ve sipariş onayında görünür."]
+        },
+        "payment": {
+          "heading": "Ödeme ve krediler",
+          "body": [
+            "Ödemeler Stripe tarafından barındırılan Checkout sayfasında işlenir. Tam kart verilerini hiçbir zaman almayız. Krediler bir defterde saklanır ve kanun aksini gerektirmedikçe süresi dolmaz."
+          ]
+        },
+        "withdrawal": {
+          "heading": "Cayma hakkı",
+          "body": [
+            "Tüketici olarak normalde yasal bir cayma hakkınız vardır. Dijital içerik için ifaya hemen başlamamızı istersiniz. Checkout öncesi onayı işaretleyerek hemen erişimi açıkça talep eder ve rapor açıldığında veya indirildiğinde cayma hakkınızı kaybettiğinizi kanunun izin verdiği ölçüde onaylarsınız.",
+            "Faturalama sorularınızı {operatorEmail} adresine iletebilirsiniz. Teknik bir nedenle açma başarısız olursa krediyi iade eder veya ödemeyi geri öderiz."
+          ]
+        },
+        "use": {
+          "heading": "İzin verilen kullanım",
+          "body": [
+            "Raporları kendi varlıklarınız için kullanabilirsiniz. Üçüncü bir taraf hakkındaki bulguları yalnızca yetkiliyseniz veya bulgular herkese açıksa paylaşabilirsiniz. Hizmeti yeniden satamaz veya başkalarını taciz etmek için kullanamazsınız."
+          ]
+        },
+        "noAdvice": {
+          "heading": "Hukuki veya güvenlik tavsiyesi değildir",
+          "body": [
+            "Raporlar güven düzeyleri ve otomatik veya insan incelemesi işaretleri taşıyan bilgilendirici gözlemlerdir. Güvenlik garantisi, hukuki görüş veya uyum belgesi değildir."
+          ]
+        },
+        "availability": {
+          "heading": "Erişilebilirlik ve değişiklikler",
+          "body": [
+            "Hizmeti erişilebilir tutmak için çalışırız ancak kesintisiz erişim taahhüt etmeyiz. Bakım, kötüye kullanımın önlenmesi ve sağlayıcı kesintileri özellikleri sınırlayabilir. Bulgular DNS, TLS ve herkese açık yapılandırmalar değiştikçe değişebilir."
+          ]
+        },
+        "liability": {
+          "heading": "Sorumluluk",
+          "body": [
+            "Kasıt ve ağır ihmal ile emredici hukukun gerektirdiği durumlarda sorumluluğumuz sınırsızdır. Basit ihmalde yalnızca esas yükümlülüklerin ihlalinden ve öngörülebilir tipik zararla sınırlı sorumluyuz. Kâr kaybı veya dolaylı zarar sorumluluğu, kanunun izin verdiği ölçüde hariçtir."
+          ]
+        },
+        "law": {
+          "heading": "Uygulanacak hukuk",
+          "body": [
+            "{jurisdiction} hukuku, çatışma kuralları hariç uygulanır. İkamet ettiğiniz yerin emredici tüketici koruma kuralları etkilenmez. Tüketici uyuşmazlıkları için AB Çevrimiçi Uyuşmazlık Çözümü platformu kullanılabilir."
+          ]
+        },
+        "changes": {
+          "heading": "Şartlardaki değişiklikler",
+          "body": [
+            "Bu şartları gelecekteki siparişler için değiştirebiliriz. Sürüm ve yürürlük tarihi yukarıda gösterilir. Değişiklikler tamamlanmış satın alımları veya kazanılmış hakları etkilemez."
+          ]
+        }
+      }
+    },
+    "accessibility": {
+      "title": "Erişilebilirlik beyanı",
+      "summary": "Erişilebilirlik hedefimiz, öz değerlendirme durumumuz, önlemler, bilinen sınırlamalar ve geri bildirim yolu.",
+      "intro": "VigilForWhat'ın olabildiğince çok kişi tarafından kullanılabilir olmasını istiyoruz.",
+      "sections": {
+        "target": {
+          "heading": "Hedef ve durum",
+          "body": ["Hedefimiz ve öz değerlendirme durumumuz aşağıda gösterilmiştir. Bu dürüst bir öz değerlendirmedir, harici bir sertifika değildir."]
+        },
+        "measures": {
+          "heading": "Aldığımız önlemler",
+          "body": [
+            "Arayüz anlamsal başlıklar, klavyeyle erişilebilir kontroller, görünür odak halkaları, okunabilir kontrast ve form alanı etiketleri kullanır. Raporlar ve hukuki sayfalar tek erişilebilir sütun ve yazdırmaya uygun düzen kullanır."
+          ]
+        },
+        "limitations": {
+          "heading": "Bilinen sınırlamalar",
+          "body": ["Üzerinde çalıştığımız bilinen sınırlamalar:"],
+          "items": [
+            "Gömülü PDF gömülü yazı tipleri kullanır; ancak çok uzun alan adı listeleri ve tablolar küçük telefon ekranlarında yine de yakınlaştırma gerektirebilir.",
+            "Karmaşık rapor verileri okunabilir metin tabloları olarak biçimlendirilir ve henüz uzun alternatif metinlerle tam olarak açıklanmaz.",
+            "En eski denetim sayfalarındaki bazı yardımcı metinler, kalan formlar yerelleştirilene kadar Türkçe modda İngilizce kalabilir."
+          ]
+        },
+        "feedback": {
+          "heading": "Geri bildirim",
+          "body": [
+            "Bir engelle karşılaşırsanız sayfa, cihaz ve sorunla birlikte {privacyEmail} adresine e-posta gönderin. Yasal süre içinde yanıt verir ve sorunu kaydederiz."
+          ]
+        },
+        "enforcement": {
+          "heading": "Uygulama",
+          "body": [
+            "Memnun kalmazsanız yaşadığınız yerdeki erişilebilirlik veya veri koruma denetim makamına başvurabilirsiniz. İletişim bilgileri konusunda yardımcı oluruz."
+          ]
+        }
+      }
+    },
+    "compliance-register": {
+      "title": "Uyum kaydı",
+      "summary": "Tek kaynaktan üretilen teknik ve idari tedbirler, işleyiciler, saklama ve çerezler.",
+      "intro": "VigilForWhat'ın arkasındaki teknik ve idari tedbirlerin tek kaydı. Her tablo ortak hukuki ve fiyat kaynağından üretilir.",
+      "sections": {
+        "security": {
+          "heading": "Teknik ve idari tedbirler",
+          "body": ["Başlıca güvenceler:"],
+          "items": [
+            "Yalnızca pasif tarama: DNS çözümleme, az sayıda normal HTTPS isteği, TLS üst verileri ve herkese açık kayıtlar. İstismar, kaba kuvvet, bulanıklaştırma, oturum açma, form gönderme, zararlı yük veya port taraması yok.",
+            "SSRF koruması özel ve meta IP aralıklarını engeller, yönlendirmeleri doğrular, yanıt boyutu sınırlarını ve zaman aşımlarını uygular, hedef başına hız sınırları koyar.",
+            "Sırlar yalnızca ortam değişkenlerinde yaşar, depoya asla girmez. Rapor erişim belirteçleri sunucu sırrıyla imzalanır veya karma değeri saklanır.",
+            "Kanıt dosyaları kararlı kimlikler ve karma değerler taşır. Raporlar kural kümesi ve puanlama sürümlerini gösterir.",
+            "Stripe webhook'ları ham gövde imzasıyla doğrulanır ve tekrar çalıştırmaya dayanıklı işlenir. Krediler yalnızca imzalı defter olaylarından verilir.",
+            "Günlükler belirteçleri, kart verilerini ve gereksiz kişisel verileri dışarıda bırakır; e-posta günlükleri mesaj gövdelerinden kaçınır."
+          ]
+        },
+        "processors": {
+          "heading": "İşleyiciler ve alıcılar",
+          "body": ["Aşağıdaki sağlayıcılar hizmeti talimatlarımıza göre destekler."]
+        },
+        "retention": {
+          "heading": "Saklama planı",
+          "body": ["Kayıtlar, aşağıdaki süre sona erdiğinde silinir veya anonimleştirilir; hukuki bir saklama yükümlülüğü geçerli değilse."]
+        },
+        "cookies": {
+          "heading": "Çerezler",
+          "body": ["Yalnızca aşağıdaki çerezler koyulur. Dil çerezi kesinlikle gereklidir ve izleme için kullanılmaz."]
+        },
+        "frameworks": {
+          "heading": "Hukuki çerçeveler ve değerlendirmeler",
+          "body": [
+            "VigilForWhat, GDPR veri azaltma, yürürlükte olduğu hâllerde Alman ve AB sağlayıcı yükümlülükleri ve NIS2 hazırlığı etrafında tasarlanmıştır. Bu kayıt bir öz değerlendirmedir ve sertifika iddiası taşımaz.",
+            "Pasif tarama için veri koruma etki değerlendirmesi, tedarikçi kaydı ve olay yanıtı çalışma kılavuzu tutarız. Tehdit modeli belgelerde yayımlanır."
+          ]
+        },
+        "changes": {
+          "heading": "İnceleme ve iletişim",
+          "body": ["Mimari, sağlayıcılar veya hukuki kaynak değiştiğinde bu kaydı inceleriz. Güvenlik soruları için {securityEmail}."]
+        }
+      }
+    },
+    "acceptable-use": {
+      "title": "Kabul edilebilir kullanım politikası",
+      "summary": "Pasif hizmetin hangi amaçlarla kullanılabileceği, nelerin yasak olduğu, sahiplik doğrulaması, hız sınırları ve vazgeçme hakları.",
+      "intro": "Bu kurallar VigilForWhat'ı pasif, hukuka uygun ve alan sahipleri için güvenli tutar.",
+      "sections": {
+        "permitted": {
+          "heading": "Neler talep edebilirsiniz",
+          "body": [
+            "Sahibi olduğunuz veya test etmeye yetkili olduğunuz bir alan adı için M1 denetimi ve sahipliği onayladıktan sonra mini tarama talep edebilirsiniz. Hizmet yalnızca pasif DNS, HTTPS GET ve TLS üst verisi kontrolleri yapar."
+          ]
+        },
+        "prohibited": {
+          "heading": "Yasak kullanım",
+          "body": ["VigilForWhat'ı şunlar için kullanamazsınız:"],
+          "items": [
+            "M1/M2 kontrolleri için sahiplik veya yazılı yetki olmadan alan adlarını taramak.",
+            "Bizden istismar, kaba kuvvet, bulanıklaştırma, oturum açma, form gönderme, kimlik bilgisi tahmini, zararlı yük gönderme veya port taraması yapmamızı istemek.",
+            "Bir alan adı sahibini taciz etmek, takip etmek veya tehdit etmek ya da bulguları kötüye kullanmak.",
+            "Hız sınırlarını, CAPTCHA kontrollerini, kredi kontrollerini veya kilitleri aşmak.",
+            "Üçüncü taraf durum tespitini sahibinin rızası olmadan M1 bulguları elde etmek için kullanmak."
+          ]
+        },
+        "ownership": {
+          "heading": "Sahiplik doğrulaması",
+          "body": [
+            "Mini taramalar, alan adı sahibinin e-postası veya bir DNS TXT kaydı üzerinden sahiplik onayı gerektirir. Sahiplik şüpheli olduğunda talepleri reddedebilir veya kaldırabiliriz. Üçüncü taraf durum tespiti herkese açık üst verilerle sınırlıdır ve M1 kontrollerini hiçbir zaman içermez."
+          ]
+        },
+        "limits": {
+          "heading": "Hız sınırları ve önbellekleme",
+          "body": [
+            "IP adresi ve hedef başına hız sınırları ile küçük bir günlük mini tarama kotası uygularız. İzin verildiği yerde sonuçları önbelleğe alırız. Tekrarlanan kötüye kullanım geçici veya kalıcı engellemeye yol açabilir."
+          ]
+        },
+        "optout": {
+          "heading": "Alan sahipleri için vazgeçme",
+          "body": [
+            "Bir alan adı sahibi veya yetkili temsilcisi vazgeçme talep edebilir. Alan adını engelleme listesine ekler, buna uymak için asgari bir kayıt tutar ve ilgili denetim kayıtlarını saklama politikasına göre sileriz. Vazgeçme sayfasını kullanın veya {abuseEmail} adresine e-posta gönderin."
+          ]
+        },
+        "enforcement": {
+          "heading": "Uygulama",
+          "body": [
+            "Kötüye kullanım bildirimlerini inceler; içeriği kaldırabilir, hizmeti reddedebilir veya hukuka aykırı faaliyeti yetkili makamlara bildirebiliriz. Kötüye kullanım bildirimlerini saklama politikasına göre tutarız."
+          ]
+        },
+        "contact": {
+          "heading": "İletişim",
+          "body": [
+            "Bu kurallarla ilgili sorular: {operatorEmail}. Kötüye kullanım bildirimleri: {abuseEmail}. Güvenlik bildirimleri: {securityEmail}."
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+# API and worker image. The API and the BullMQ worker use the same image with different commands.
+FROM node:22-bookworm-slim
+
+ENV PNPM_HOME="/pnpm"
+ENV PATH="/pnpm:$PATH"
+RUN corepack enable && corepack prepare pnpm@9.15.4 --activate
+
+WORKDIR /app
+
+# Install dependencies from the lockfile. Copy only manifests first for better layer caching.
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
+COPY packages/core/package.json ./packages/core/package.json
+COPY packages/net-guard/package.json ./packages/net-guard/package.json
+COPY packages/m1-email-domain/package.json ./packages/m1-email-domain/package.json
+COPY packages/i18n/package.json ./packages/i18n/package.json
+COPY packages/legal/package.json ./packages/legal/package.json
+COPY apps/api/package.json ./apps/api/package.json
+COPY apps/web/package.json ./apps/web/package.json
+RUN pnpm install --frozen-lockfile --filter @vigil/api...
+
+# Copy source. Internal packages export TypeScript source and run through tsx, so no build step is needed.
+COPY packages ./packages
+COPY apps/api ./apps/api
+
+# The API runs as an unprivileged user. /app/.data is used only in local/json mode.
+RUN mkdir -p /app/.data && chown -R node:node /app
+USER node
+
+ENV NODE_ENV=production
+EXPOSE 3001
+CMD ["pnpm", "--filter", "@vigil/api", "start"]

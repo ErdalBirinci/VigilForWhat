@@ -1,0 +1,103 @@
+version: "takeover-fingerprints-2026-12-01"
+sourceNote: >-
+  Fingerprints of unclaimed third-party resources. Starting point: the community project
+  can-i-take-over-xyz (https://github.com/EdOverflow/can-i-take-over-xyz). Treat every match as a
+  potential takeover that needs human verification. Never register or claim a resource.
+services:
+  - id: github-pages
+    name: GitHub Pages
+    cnameSuffixes:
+      - github.io
+    cnameRegexes: []
+    fingerprints:
+      - "There isn't a GitHub Pages site here."
+      - "For root URLs (like http://example.com/) you must provide an index.html file"
+  - id: heroku
+    name: Heroku
+    cnameSuffixes:
+      - herokuapp.com
+      - herokudns.com
+    cnameRegexes: []
+    fingerprints:
+      - "No such app"
+      - "There's nothing here, yet."
+  - id: aws-s3
+    name: Amazon S3 website or bucket
+    cnameSuffixes:
+      - s3.amazonaws.com
+    cnameRegexes:
+      - "(?:^|\\.)s3[.-]website(?:[.-][a-z0-9-]+)?\\.amazonaws\\.com$"
+      - "(?:^|\\.)s3[.-][a-z0-9-]+\\.amazonaws\\.com$"
+    fingerprints:
+      - "NoSuchBucket"
+      - "The specified bucket does not exist"
+  - id: azure-app-service
+    name: Azure App Service
+    cnameSuffixes:
+      - azurewebsites.net
+      - cloudapp.azure.com
+      - trafficmanager.net
+    cnameRegexes: []
+    fingerprints:
+      - "Error 404 - Web app not found"
+      - "404 Web Site not found"
+  - id: shopify
+    name: Shopify
+    cnameSuffixes:
+      - myshopify.com
+    cnameRegexes: []
+    fingerprints:
+      - "Sorry, this shop is currently unavailable."
+  - id: readme
+    name: ReadMe
+    cnameSuffixes:
+      - readme.io
+    cnameRegexes: []
+    fingerprints:
+      - "The requested page could not be found"
+  - id: zendesk
+    name: Zendesk
+    cnameSuffixes:
+      - zendesk.com
+    cnameRegexes: []
+    fingerprints:
+      - "Help Center Closed"
+      - "This help center is no longer active"
+  - id: fastly
+    name: Fastly
+    cnameSuffixes:
+      - fastly.net
+    cnameRegexes: []
+    fingerprints:
+      - "Fastly error: unknown domain"
+  - id: surge
+    name: Surge
+    cnameSuffixes:
+      - surge.sh
+    cnameRegexes: []
+    fingerprints:
+      - "project not found"
+  - id: tumblr
+    name: Tumblr
+    cnameSuffixes:
+      - domains.tumblr.com
+    cnameRegexes: []
+    fingerprints:
+      - "Whatever you were looking for doesn't currently exist at this address."
+  - id: netlify
+    name: Netlify
+    cnameSuffixes:
+      - netlify.app
+      - netlify.com
+    cnameRegexes: []
+    fingerprints:
+      - "Not Found - Request ID"
+  - id: vercel
+    name: Vercel
+    cnameSuffixes:
+      - vercel-dns.com
+      - now.sh
+    cnameRegexes: []
+    fingerprints:
+      - "The deployment could not be found"
+      - "DEPLOYMENT_NOT_FOUND"

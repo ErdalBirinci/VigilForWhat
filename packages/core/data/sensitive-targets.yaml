@@ -1,0 +1,131 @@
+version: "sensitive-targets-2026-12-01"
+updatedAt: "2026-12-01"
+description: >-
+  First-line refusal list for targets that are normally out of scope: government, military,
+  critical infrastructure and healthcare patient systems. Suffixes catch national government
+  namespaces; label patterns catch clear institutional names. This list is conservative and not
+  exhaustive. It is a safety filter, not a legal determination. An explicit admin override can
+  allow a specific audit.
+
+blockedSuffixes:
+  - suffix: gov
+    category: government
+    reason: Government domain namespace
+  - suffix: mil
+    category: military
+    reason: Military domain namespace
+  - suffix: gov.uk
+    category: government
+    reason: United Kingdom government namespace
+  - suffix: mil.uk
+    category: military
+    reason: United Kingdom military namespace
+  - suffix: mod.uk
+    category: military
+    reason: United Kingdom Ministry of Defence namespace
+  - suffix: parliament.uk
+    category: government
+    reason: United Kingdom Parliament namespace
+  - suffix: police.uk
+    category: government
+    reason: United Kingdom police namespace
+  - suffix: nhs.uk
+    category: healthcare
+    reason: United Kingdom National Health Service namespace
+  - suffix: gov.au
+    category: government
+    reason: Australian government namespace
+  - suffix: mil.au
+    category: military
+    reason: Australian military namespace
+  - suffix: gov.ca
+    category: government
+    reason: Canadian government namespace
+  - suffix: gc.ca
+    category: government
+    reason: Government of Canada namespace
+  - suffix: mil.ca
+    category: military
+    reason: Canadian military namespace
+  - suffix: gouv.fr
+    category: government
+    reason: French government namespace
+  - suffix: mil.fr
+    category: military
+    reason: French military namespace
+  - suffix: gob.es
+    category: government
+    reason: Spanish government namespace
+  - suffix: gob.mx
+    category: government
+    reason: Mexican government namespace
+  - suffix: gov.it
+    category: government
+    reason: Italian government namespace
+  - suffix: gov.br
+    category: government
+    reason: Brazilian government namespace
+  - suffix: gov.in
+    category: government
+    reason: Indian government namespace
+  - suffix: gov.sg
+    category: government
+    reason: Singapore government namespace
+  - suffix: govt.nz
+    category: government
+    reason: New Zealand government namespace
+  - suffix: bund.de
+    category: government
+    reason: German federal government namespace
+  - suffix: admin.ch
+    category: government
+    reason: Swiss federal government namespace
+  - suffix: gv.at
+    category: government
+    reason: Austrian government namespace
+  - suffix: gov.pl
+    category: government
+    reason: Polish government namespace
+  - suffix: gov.nl
+    category: government
+    reason: Dutch government namespace
+  - suffix: overheid.nl
+    category: government
+    reason: Dutch public authorities namespace
+  - suffix: gov.pt
+    category: government
+    reason: Portuguese government namespace
+  - suffix: gov.gr
+    category: government
+    reason: Greek government namespace
+  - suffix: gov.se
+    category: government
+    reason: Swedish government namespace
+  - suffix: gov.ie
+    category: government
+    reason: Irish government namespace
+  - suffix: europa.eu
+    category: government
+    reason: European Union institutions namespace
+  - suffix: int
+    category: government
+    reason: International treaty organisations namespace
+  - suffix: un.org
+    category: government
+    reason: United Nations namespace
+
+blockedExact: []
+
+blockedLabelPatterns:
+  - pattern: "(^|[.-])(ministry|government|govt)([.-]|$)"
+    category: government
+    reason: Domain label indicates a government body
+  - pattern: "(^|[.-])(military|army|navy|airforce|air-force|defence-force|defense-force|ministryofdefence|ministryofdefense)([.-]|$)"
+    category: military
+    reason: Domain label indicates a military body
+  - pattern: "(^|[.-])(hospital|hospitals|nhs|clinic|clinics|health-system|healthsystem|patient-portal)([.-]|$)"
+    category: healthcare
+    reason: Domain label indicates a healthcare provider or patient system
+  - pattern: "(^|[.-])(power-grid|powergrid|electric-grid|grid-operator|gridoperator|water-utility|waterutility|nuclear-plant|nuclearplant|airport-authority|port-authority|railway-operator)([.-]|$)"
+    category: critical_infrastructure
+    reason: Domain label indicates a critical infrastructure operator

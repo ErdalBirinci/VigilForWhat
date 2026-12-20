@@ -1,0 +1,81 @@
+schemaVersion: 1
+moduleId: M2_BASIC
+moduleVersion: "1.0.0"
+title: "Basic web hygiene (mini scan)"
+ruleVersion: "M2-BASIC-2026.12.1"
+rules:
+  - id: M2-BASIC-HSTS
+    title: "Strict-Transport-Security header is missing"
+    description: "Checks whether the homepage HTTPS response sends a Strict-Transport-Security header."
+    severity: low
+    weight: 0
+    confidence: high
+    needsHumanVerification: false
+    remediation: "Serve HTTPS responses with a Strict-Transport-Security header that sets a long max-age, for example max-age=31536000; includeSubDomains, after confirming that every subdomain supports HTTPS."
+    references:
+      - framework: ISO_27001
+        clause: "A.8.20 Network security"
+        note: "Reference only; a basic hygiene observation, not an audit conclusion or certification."
+    tags:
+      - hygiene
+      - headers
+  - id: M2-BASIC-CSP
+    title: "Content-Security-Policy header is missing"
+    description: "Checks whether the homepage HTTPS response sends a Content-Security-Policy header."
+    severity: low
+    weight: 0
+    confidence: high
+    needsHumanVerification: false
+    remediation: "Define a Content-Security-Policy that limits script, style, frame and object sources to what the site needs. Test it in report-only mode first if the site uses many third-party scripts."
+    references:
+      - framework: ISO_27001
+        clause: "A.8.20 Network security"
+        note: "Reference only; a basic hygiene observation, not an audit conclusion or certification."
+    tags:
+      - hygiene
+      - headers
+  - id: M2-BASIC-XCTO
+    title: "X-Content-Type-Options header is missing or not nosniff"
+    description: "Checks whether the homepage HTTPS response sends X-Content-Type-Options: nosniff."
+    severity: low
+    weight: 0
+    confidence: high
+    needsHumanVerification: false
+    remediation: "Send the header X-Content-Type-Options: nosniff on all responses so browsers do not guess content types."
+    references:
+      - framework: ISO_27001
+        clause: "A.8.20 Network security"
+        note: "Reference only; a basic hygiene observation, not an audit conclusion or certification."
+    tags:
+      - hygiene
+      - headers
+  - id: M2-BASIC-REFERRER
+    title: "Referrer-Policy header is missing"
+    description: "Checks whether the homepage HTTPS response sends a Referrer-Policy header."
+    severity: low
+    weight: 0
+    confidence: high
+    needsHumanVerification: false
+    remediation: "Send a Referrer-Policy header such as strict-origin-when-cross-origin or no-referrer to limit how much URL information is shared with other sites."
+    references:
+      - framework: ISO_27001
+        clause: "A.8.20 Network security"
+        note: "Reference only; a basic hygiene observation, not an audit conclusion or certification."
+    tags:
+      - hygiene
+      - headers
+  - id: M2-BASIC-SOURCE-UNAVAILABLE
+    title: "Homepage could not be observed for basic hygiene checks"
+    description: "The single passive HTTPS GET to the homepage did not complete, so the four response headers could not be checked."
+    severity: info
+    weight: 0
+    confidence: high
+    needsHumanVerification: false
+    remediation: "Make sure the homepage answers ordinary HTTPS GET requests. This is an informational observation about the check, not a finding that a control is missing."
+    references:
+      - framework: ISO_27001
+        clause: "A.8.20 Network security"
+        note: "Reference only; a basic hygiene observation, not an audit conclusion or certification."
+    tags:
+      - hygiene
+      - source

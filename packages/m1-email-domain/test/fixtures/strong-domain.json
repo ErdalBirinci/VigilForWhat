@@ -1,0 +1,76 @@
+{
+  "description": "Recorded fixture for a domain that passes every M1 rule. No live network is used.",
+  "recordedAt": "2026-12-20T10:00:00.000Z",
+  "dns": {
+    "txt": {
+      "secure-acme.com": ["v=spf1 ip4:198.51.100.10 -all"],
+      "google._domainkey.secure-acme.com": [
+        "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtestkeymaterial"
+      ],
+      "_dmarc.secure-acme.com": [
+        "v=DMARC1; p=reject; rua=mailto:dmarc@secure-acme.com; sp=reject; adkim=s; aspf=s"
+      ],
+      "_mta-sts.secure-acme.com": ["v=STSv1; id=20261201"],
+      "_smtp._tls.secure-acme.com": ["v=TLSRPTv1; rua=mailto:tlsrpt@secure-acme.com"],
+      "default._bimi.secure-acme.com": [
+        "v=BIMI1; l=https://static.secure-acme.com/logo.svg; a="
+      ]
+    },
+    "mx": {
+      "secure-acme.com": [{ "exchange": "mail.secure-acme.com.", "priority": 10 }]
+    },
+    "ns": {
+      "secure-acme.com": ["ns1.secure-acme.com.", "ns2.secure-acme.com."]
+    },
+    "cname": {},
+    "a": {
+      "ns1.secure-acme.com": ["198.51.100.53"],
+      "ns2.secure-acme.com": ["198.51.100.54"],
+      "mail.secure-acme.com": ["198.51.100.25"]
+    },
+    "aaaa": {},
+    "caa": {
+      "secure-acme.com": [
+        { "critical": 0, "issue": "letsencrypt.org" },
+        { "critical": 0, "iodef": "mailto:security@secure-acme.com" }
+      ]
+    }
+  },
+  "http": {
+    "https://mta-sts.secure-acme.com/.well-known/mta-sts.txt": {
+      "status": 200,
+      "headers": { "content-type": "text/plain; charset=utf-8" },
+      "body": "version: STSv1\nmode: enforce\nmx: mail.secure-acme.com\nmax_age: 604800\n"
+    }
+  },
+  "rdap": {
+    "expirationDate": "2028-06-01T00:00:00Z",
+    "registrationDate": "2018-06-01T00:00:00Z",
+    "lastChangedDate": "2026-06-01T00:00:00Z",
+    "statuses": ["client transfer prohibited", "client delete prohibited"],
+    "registrar": "Example Registrar",
+    "rdapServer": "https://rdap.fixture.test/"
+  },
+  "dnssec": {
+    "ds": ["2371 13 2 aabbccdd"],
+    "dnskey": ["257 3 13 aabbccdd"],
+    "dsAuthenticated": true,
+    "dnskeyAuthenticated": true
+  },
+  "smtp": {
+    "mail.secure-acme.com": {
+      "reachable": true,
+      "starttlsSupported": true,
+      "certificate": {
+        "validFrom": "2026-11-01T00:00:00Z",
+        "validTo": "2027-02-18T00:00:00Z",
+        "daysRemaining": 60,
+        "hostnameValid": true,
+        "trusted": true,
+        "pem": "-----BEGIN CERTIFICATE-----\nFIXTURE\n-----END CERTIFICATE-----\n",
+        "subject": "CN=mail.secure-acme.com",
+        "issuer": "CN=Fixture CA"
+      }
+    }
+  }
+}

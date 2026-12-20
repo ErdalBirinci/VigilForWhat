@@ -1,0 +1,78 @@
+{
+  "description": "Recorded fixture for a weak domain. No live network is used.",
+  "recordedAt": "2026-12-20T10:00:00.000Z",
+  "dns": {
+    "txt": {
+      "acme-corp.com": [
+        "v=spf1 include:_spf1.acme-corp.com include:_spf2.acme-corp.com include:_spf3.acme-corp.com include:_spf4.acme-corp.com include:_spf5.acme-corp.com include:_spf6.acme-corp.com include:_spf7.acme-corp.com include:_spf8.acme-corp.com include:_spf9.acme-corp.com include:_spf10.acme-corp.com include:_spf11.acme-corp.com ~all"
+      ],
+      "_spf1.acme-corp.com": ["v=spf1 ip4:198.51.100.1 -all"],
+      "_spf2.acme-corp.com": ["v=spf1 ip4:198.51.100.2 -all"],
+      "_spf3.acme-corp.com": ["v=spf1 ip4:198.51.100.3 -all"],
+      "_spf4.acme-corp.com": ["v=spf1 ip4:198.51.100.4 -all"],
+      "_spf5.acme-corp.com": ["v=spf1 ip4:198.51.100.5 -all"],
+      "_spf6.acme-corp.com": ["v=spf1 ip4:198.51.100.6 -all"],
+      "_spf7.acme-corp.com": ["v=spf1 ip4:198.51.100.7 -all"],
+      "_spf8.acme-corp.com": ["v=spf1 ip4:198.51.100.8 -all"],
+      "_spf9.acme-corp.com": ["v=spf1 ip4:198.51.100.9 -all"],
+      "_spf10.acme-corp.com": ["v=spf1 ip4:198.51.100.10 -all"],
+      "_spf11.acme-corp.com": ["v=spf1 ip4:198.51.100.11 -all"],
+      "_dmarc.acme-corp.com": ["v=DMARC1; p=none; ruf=mailto:forensics@acme-corp.com"]
+    },
+    "mx": {
+      "acme-corp.com": [
+        { "exchange": "mx1.acme-corp.com.", "priority": 10 },
+        { "exchange": "mx2.acme-corp.com.", "priority": 20 }
+      ]
+    },
+    "ns": {
+      "acme-corp.com": ["ns1.acme-corp.com."]
+    },
+    "cname": {
+      "mx2.acme-corp.com": ["mail.mx-provider.example."],
+      "www.acme-corp.com": ["old-site.github.io."],
+      "mail.acme-corp.com": ["ghost.herokuapp.com."]
+    },
+    "a": {
+      "ns1.acme-corp.com": ["198.51.100.53"],
+      "mail.mx-provider.example": ["198.51.100.60"],
+      "old-site.github.io": ["185.199.108.153"]
+    },
+    "aaaa": {},
+    "caa": {}
+  },
+  "http": {
+    "https://mta-sts.acme-corp.com/.well-known/mta-sts.txt": {
+      "status": 404,
+      "headers": { "content-type": "text/plain" },
+      "body": "Not Found"
+    },
+    "https://www.acme-corp.com/": {
+      "status": 404,
+      "headers": { "content-type": "text/html; charset=utf-8" },
+      "body": "<html><body><h1>There isn't a GitHub Pages site here.</h1></body></html>"
+    },
+    "https://mail.acme-corp.com/": {
+      "status": 200,
+      "headers": { "content-type": "text/html; charset=utf-8" },
+      "body": "<html><body>Old mail portal placeholder</body></html>"
+    }
+  },
+  "rdap": {
+    "expirationDate": "2027-01-05T00:00:00Z",
+    "registrationDate": "2015-03-01T00:00:00Z",
+    "lastChangedDate": "2026-03-01T00:00:00Z",
+    "statuses": [],
+    "registrar": "Example Registrar",
+    "rdapServer": "https://rdap.fixture.test/"
+  },
+  "dnssec": {
+    "ds": [],
+    "dnskey": [],
+    "dsAuthenticated": false,
+    "dnskeyAuthenticated": false
+  },
+  "smtp": {
+    "mx2.acme-corp.com": { "reachable": true, "starttlsSupported": false }
+  }
+}

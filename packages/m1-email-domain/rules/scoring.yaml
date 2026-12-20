@@ -1,0 +1,27 @@
+schemaVersion: 1
+version: "score-2026.12.1"
+startingScore: 100
+maxPenaltyPerRule: once
+quickWinsCount: 3
+disclaimer: >-
+  The score is a transparent heuristic. It starts at 100 and subtracts the published weight of each
+  rule that produced a finding, once per rule. It measures only what this passive audit can observe
+  from public sources at the stated time. It is not a security guarantee, a legal conclusion, a
+  certification or a statement of compliance.
+frameworkNotes:
+  NIS2: >-
+    Reference mapping to selected NIS2 Art. 21 topics only. It is not a compliance assessment and
+    does not cover all obligations of the directive.
+  DORA: >-
+    Reference mapping to selected DORA ICT risk management topics only. It is not a regulatory
+    assessment and does not cover all obligations of the regulation.
+  GDPR: >-
+    Reference mapping to security-of-processing topics only. It does not assess lawful basis,
+    transparency or data subject rights.
+  EU_AI_ACT: >-
+    Reference mapping to selected EU AI Act transparency topics only. It is not a legal assessment.
+  CRA: >-
+    Reference mapping to selected Cyber Resilience Act topics only. It is not a conformity assessment.
+  ISO_27001: >-
+    Reference to ISO/IEC 27001:2022 Annex A topics only. VigilForWhat is not certified and makes no
+    conformance claim.
